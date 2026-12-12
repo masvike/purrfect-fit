@@ -3,9 +3,9 @@
 A cosy cat café block puzzle for the browser and the phone home screen: drag soft cushions onto the board and fill whole rows or columns to clear them.
 
 - Three board sizes: Classic 8×8, Big 10×10, Giant 12×12
-- Sleeping kittens: about one set of pieces in three brings a kitten asleep on a cushion; clear its line and it wakes up, scores 50 points (times the streak), leaps to an empty spot (marked with a paw) in the row or column closest to full and puts a cushion there; if that fills the line it clears too (Kitten combo), which can empty the board for a full clear, then joins your kitten album (12 breeds, some rarer than others)
+- Sleeping kittens: about one set of pieces in three brings a kitten asleep on a cushion; clear its line and it wakes up, scores 50 points (times the streak), leaps to an empty spot (marked with a paw) in the row or column closest to full and puts a cushion there; if that fills the line it clears too (Kitten combo), which can empty the board for a full clear, then joins your kitten album (24 breeds, some rarer than others)
 - Your café cat: tap any kitten in the album to make it the cat next to the score
-- Album reward: collect all 12 breeds to win the crowned Royal Gold kitten and unlock a sixth scene, Cat castle
+- Album reward: collect all 24 breeds to win the crowned Royal Gold kitten and unlock a sixth scene, Cat castle
 - Big moves: clearing 3 or more lines at once shakes the board and rains paw prints
 - Daily goals: 3 new goals each day; every goal brings a kitten, all three bring one more, and a kitten visits on your first move of each day
 - Scenes: every full board clear moves to the next scene (Cat café, Rainy window, Sunny garden, Snowy window, Rooftop night) with its own cushion colours
