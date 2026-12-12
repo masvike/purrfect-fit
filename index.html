@@ -394,7 +394,7 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(28px,env(
     </div>
   </div>
   <div id="tray"></div>
-  <div class="row"><span><span data-t="hint">Fill a row or column to clear it.</span> <small class="ver">v25</small></span><span class="btns"><button id="flw" aria-label="Kittens and goals"><span class="fi" id="flwi"></span><span id="flwv">0</span><i id="flwd"></i></button><button id="snd" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="no" d="M16 9l6 6M22 9l-6 6" stroke="#ff7a7a" stroke-width="2.4" stroke-linecap="round"/></svg></button></span></div>
+  <div class="row"><span><span data-t="hint">Fill a row or column to clear it.</span> <small class="ver">v26</small></span><span class="btns"><button id="flw" aria-label="Kittens and goals"><span class="fi" id="flwi"></span><span id="flwv">0</span><i id="flwd"></i></button><button id="snd" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="no" d="M16 9l6 6M22 9l-6 6" stroke="#ff7a7a" stroke-width="2.4" stroke-linecap="round"/></svg></button></span></div>
 </main>
 <div id="ghost"></div>
 <div id="petals" aria-hidden="true"></div>
@@ -449,7 +449,7 @@ const BREEDS=[
  ['Snowball','#f7f4ef','#ffd6e0','plain',3],['Tabby','#a8835b','#5e4630','tabby',3],['Tuxedo','#2a2a33','#ffffff','tux',2],
  ['Calico','#ffffff','#f29b4b','calico',2],['Siamese','#f3e3cc','#5b4335','mask',2],['Lilac','#c9b6d9','#ece2f4','plain',2],
  ['Bengal','#e0a85c','#6b4a22','spots',1],['Sphynx','#f2c4b8','#e8a598','plain',1],['Golden Maine','#d9a441','#fff1cf','tabby',1]];
-const KITTEN_CHANCE=.35; // chance that a new set of pieces brings a sleeping kitten
+const KITTEN_CHANCE=.35,KITTEN_POINTS=50; // kittens per set of pieces; points per woken kitten (times the streak) // chance that a new set of pieces brings a sleeping kitten
 function catSVG(b,awake){
   const [ ,fur,two,pat]=BREEDS[b]||BREEDS[0];
   const eyes=awake?'<circle cx="8.6" cy="12.6" r="1.4" fill="#1d1a2b"/><circle cx="15.4" cy="12.6" r="1.4" fill="#1d1a2b"/>':
@@ -924,11 +924,26 @@ function place(i,R,c){
     burst(full);
     const freed=[...full].filter(j=>kits[j]!=null).map(j=>[j,kits[j]]);
     full.forEach(j=>{grid[j]=null;kits[j]=null});
-    kitN=freed.length;if(kitN)wakeKittens(freed);
+    kitN=freed.length;
+    // each woken kitten earns points and pounces on one stray block: the one with the
+    // fewest neighbours in its row and column, so the board gets tidier
+    let kitPts=0;
+    if(kitN){
+      kitPts=KITTEN_POINTS*kitN*streak;gain+=kitPts;
+      for(let k=0;k<kitN;k++){
+        let bestJ=-1,bestV=1e9;
+        for(let j=0;j<N*N;j++){if(!grid[j]||kits[j]!=null)continue;
+          const r0=Math.floor(j/N),c0=j%N;let v=0;for(let x=0;x<N;x++){if(grid[r0*N+x])v++;if(grid[x*N+c0])v++}
+          v+=Math.random()*.5;if(v<bestV){bestV=v;bestJ=j}}
+        if(bestJ<0)break;
+        grid[bestJ]=null;full.add(bestJ);cells[bestJ].classList.add('clr','pounce');
+      }
+      wakeKittens(freed);
+    }
     const perfect=grid.every(v=>!v),bonus=perfect?Math.round(360*N*N/64/10)*10:0;perfectHit=perfect;
     gain+=bonus;
     const cb=$('combo');cb.classList.toggle('big',perfect);
-    cb.innerHTML=(lines>1?`×${lines}! `:'')+`+${lp}`+(streak>1?`<small>${T[lang].streak} ×${streak}</small>`:'')+(perfect?`<small>${T[lang].perfect} +${bonus}</small>`:'');
+    cb.innerHTML=(lines>1?`×${lines}! `:'')+`+${lp}`+(streak>1?`<small>${T[lang].streak} ×${streak}</small>`:'')+(kitPts?`<small>Kitten +${kitPts}</small>`:'')+(perfect?`<small>${T[lang].perfect} +${bonus}</small>`:'');
     cb.classList.remove('on');void cb.offsetWidth;cb.classList.add('on');
     if(perfect){const f=$('frame');f.classList.remove('glow');void f.offsetWidth;f.classList.add('glow');
       if(!reduced.matches){const all=new Set(cells.map((_,j)=>j));setTimeout(()=>{if(!grid.some(v=>v))burstAt(all)},250)}
