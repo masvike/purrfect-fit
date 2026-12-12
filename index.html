@@ -6,22 +6,29 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<meta name="theme-color" content="#151845">
+<meta name="theme-color" content="#3b2230">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Block Bloom">
+<meta name="apple-mobile-web-app-title" content="Purrfect Fit">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Block Bloom</title>
-<meta name="claude:search" content="Block Bloom, a block puzzle game in three board sizes (8×8, 10×10 and 12×12): drag three pieces at a time onto the board and fill full rows or columns to clear them; each cleared block scores 10 points, with bonuses for big clears, streaks and clearing the whole board. Night-village theme: a starry sky with a moon, hills and little houses with lit windows, a small owl mascot, glossy bevelled candy-coloured blocks on a glowing glass board, a preview of which rows and columns will clear, sparkle bursts on line clears, a counting-up score with best score, and a game-over card. Interface in English.">
+<title>Purrfect Fit</title>
+<meta name="claude:search" content="Purrfect Fit, a cosy cat-café block puzzle in three board sizes (8×8, 10×10 and 12×12): drag three pieces at a time onto the board and fill full rows or columns to clear them; each cleared block scores 10 points, with bonuses for big clears, streaks and clearing the whole board. Blocks look like soft stitched cushions on a felt board in a wooden tray, sleeping kittens of 12 breeds ride on some of them, and the scenery rotates through a cat café with pendant lamps, a rainy window, a sunny garden, a snowy window and a rooftop at night, each with a cat napping on a cushion. Interface in English.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--sky1:#0d1033;--sky2:#1d2160;--sky3:#2f2a6e;--h1:#1a1d52;--h2:#13163f;--h3:#0e1033;--h4:#0b0d2a;--win:#ffcf6b;--orb:radial-gradient(circle at 36% 34%,#fffbe6,#ffe8a3 55%,#f3c766);--orbglow:0 0 40px 10px #ffe4a033,0 0 120px 40px #ffd36b14;--crat:#e9bd5a66;--stars:1;--deep:#151845;--cell:#20245a;--ink:#fff;--soft:#b9bde8;--gold:#ffc93c;--orange:#ff8a2b;--rim:#5b62c4}
+:root{color-scheme:dark;--sky1:#2a1810;--sky2:#43281a;--sky3:#33201a;--panel:#24140ccc;--panel2:#1a0e08b3;--rim:#f3c58a3d;--cell:#4a2f24;--deep:#36211a;--ink:#fff;--soft:#f3dcc2;--gold:#ffc65c;--orange:#ff8a3d;--cush:#b8504a;--napc:#24150f;--nape:#e8c9a0;--wood1:#c68b55;--wood2:#9b6236;--wood3:#764424}
+:root[data-scene=dawn]{--sky1:#2c3846;--sky2:#3a4757;--sky3:#2f3a48;--panel:#1d2733cc;--panel2:#141c26b3;--rim:#cfe0f03d;--cell:#3c4858;--deep:#2b3542;--soft:#dbe6f0;--cush:#e0a24f;--napc:#222a35;--nape:#d6e2ee}
+:root[data-scene=spring]{--sky1:#2a86c4;--sky2:#5eb4e2;--sky3:#a9dcef;--panel:#17402acc;--panel2:#123522b3;--rim:#e8ffd03d;--cell:#2f5b3b;--deep:#22472f;--soft:#effbe8;--cush:#e8635f;--napc:#3b2a24;--nape:#fff0d6}
+:root[data-scene=winter]{--sky1:#3a2430;--sky2:#4a2c36;--sky3:#3a222c;--panel:#1a2340cc;--panel2:#121a33b3;--rim:#dbe7ff3d;--cell:#2d3a5b;--deep:#202a47;--soft:#e0e9ff;--cush:#b8485a;--napc:#1b2034;--nape:#e1e9ff}
+:root[data-scene=aurora]{--sky1:#090d2a;--sky2:#171c4a;--sky3:#2a2860;--panel:#15163acc;--panel2:#0f1030b3;--rim:#d6d8ff3d;--cell:#2b2b57;--deep:#1d1d42;--soft:#dcdcff;--cush:#6a5ad8;--napc:#0e1024;--nape:#ffe7a3}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--sky2);color:var(--ink);font:16px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none}
-/* ---------- night scenery ---------- */
+/* ---------- cat café scenery ---------- */
 #scene{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;background:linear-gradient(180deg,var(--sky1),var(--sky2) 45%,var(--sky3));contain:strict}
+#scene .x{display:none;position:absolute;inset:0;overflow:hidden}
+:root:not([data-scene]) #scene .sc-night,:root[data-scene=night] #scene .sc-night,:root[data-scene=dawn] #scene .sc-dawn,:root[data-scene=spring] #scene .sc-spring,:root[data-scene=winter] #scene .sc-winter,:root[data-scene=aurora] #scene .sc-aurora{display:block}
+#scene .x>svg{position:absolute}
 .stars{position:absolute;inset:0 0 30% 0;background-image:
  radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 27% 8%,#fffc,transparent),
  radial-gradient(1.5px 1.5px at 44% 26%,#fff9,transparent),radial-gradient(1px 1px at 63% 12%,#fff,transparent),
@@ -35,202 +42,320 @@ body{margin:0;background:var(--sky2);color:var(--ink);font:16px/1.5 "Baloo 2",sy
  radial-gradient(1.5px 1.5px at 8% 8%,#cfe3ff,transparent),radial-gradient(1px 1px at 66% 46%,#fff,transparent);
  animation:tw 3.2s ease-in-out infinite alternate;will-change:opacity}
 @keyframes tw{from{opacity:.25}to{opacity:1}}
-.moon{position:absolute;top:56px;right:max(6%,calc(50% - 330px));width:70px;height:70px;border-radius:50%;
- background:var(--orb);box-shadow:var(--orbglow);transition:top 1.2s ease}
-.moon::before,.moon::after{content:"";position:absolute;border-radius:50%;background:var(--crat)}
-.moon::before{width:14px;height:14px;left:38px;top:16px}
-.moon::after{width:9px;height:9px;left:20px;top:42px}
-#scene .stars{opacity:var(--stars);transition:opacity 1s}
-:root[data-scene=dawn]{--sky1:#2a1650;--sky2:#8a3a78;--sky3:#ff8a6b;--h1:#7a345f;--h2:#5a2550;--h3:#2c1538;--h4:#1e0f2a;--win:#ffd27a;--orb:radial-gradient(circle at 45% 40%,#fff6d0,#ffc36b 55%,#ff8a4b);--orbglow:0 0 50px 18px #ffb36b55,0 0 140px 60px #ff8a6b33;--crat:transparent;--stars:.25}
-:root[data-scene=spring]{--sky1:#10324a;--sky2:#1f5f78;--sky3:#5fae9a;--h1:#2f7a5a;--h2:#23634a;--h3:#17432f;--h4:#0f3324;--win:#ffe48a;--orb:radial-gradient(circle at 45% 40%,#fffdf0,#ffe98f 60%,#ffd35c);--orbglow:0 0 50px 16px #fff3b055,0 0 140px 50px #fff3b022;--crat:transparent;--stars:.15}
-:root[data-scene=winter]{--sky1:#081a33;--sky2:#15365e;--sky3:#3c6a99;--h1:#8fa9c9;--h2:#6f8fb5;--h3:#1f2f4a;--h4:#34507a;--win:#ffd98a;--orb:radial-gradient(circle at 36% 34%,#fff,#e3eeff 55%,#a9c4ef);--orbglow:0 0 40px 12px #cfe0ff44,0 0 120px 40px #9fc0ff22;--crat:#9fb8e066;--stars:.8}
-:root[data-scene=aurora]{--sky1:#04141c;--sky2:#0b2f3a;--sky3:#1d1f4f;--h1:#10313a;--h2:#0b2530;--h3:#061a20;--h4:#04121a;--win:#9ff5d8;--orb:radial-gradient(circle at 36% 34%,#f4fff9,#d4f7ea 55%,#9fd9c4);--orbglow:0 0 40px 10px #9ff5d833,0 0 120px 40px #4ff0c814;--crat:#7fc7ae55;--stars:1}
-:root[data-scene=dawn] .moon,:root[data-scene=spring] .moon{top:90px}
-.x{display:none}
-:root[data-scene=spring] .x.fl,:root[data-scene=winter] .x.snow,:root[data-scene=aurora] .x.aur{display:block}
-.snow{position:absolute;inset:-100% 0 0;background-image:radial-gradient(2px 2px at 10% 20%,#fff,transparent),radial-gradient(2.5px 2.5px at 30% 60%,#fffc,transparent),radial-gradient(2px 2px at 55% 35%,#fff,transparent),radial-gradient(3px 3px at 75% 75%,#fffb,transparent),radial-gradient(2px 2px at 90% 15%,#fff,transparent),radial-gradient(2px 2px at 45% 90%,#fffa,transparent);background-size:100% 50%;animation:snow 14s linear infinite;will-change:transform}
-@keyframes snow{to{transform:translateY(50%)}}
-.aur{position:absolute;left:-10%;right:-10%;top:6%;height:38%;background:linear-gradient(100deg,transparent 5%,#4ff0c855 25%,#38d0ff44 45%,#9b6bff55 65%,transparent 90%);filter:blur(18px);border-radius:50%;transform:skewY(-8deg);animation:aur 9s ease-in-out infinite alternate;will-change:transform}
-@keyframes aur{to{transform:skewY(-3deg) translateX(6%) scaleY(1.15)}}
+.moon{position:absolute;top:70px;right:max(8%,calc(50% - 330px));width:58px;height:58px;border-radius:50%;
+ background:radial-gradient(circle at 36% 34%,#fffbe9,#ffeab0 55%,#f0cc72);box-shadow:0 0 36px 8px #ffe4a02e,0 0 110px 36px #ffd36b12}
+.moon::before,.moon::after{content:"";position:absolute;border-radius:50%;background:#e2b85c55}
+.moon::before{width:12px;height:12px;left:32px;top:13px}
+.moon::after{width:8px;height:8px;left:16px;top:34px}
+/* sleeping cat on a cushion (in every scene) */
+.pet{width:clamp(96px,26vw,150px);height:auto;aspect-ratio:120/76;z-index:3}
+.pet .cu{fill:var(--cush)}
+.pet .cf{fill:var(--napc)}
+.pet .ct{stroke:var(--napc)}
+.pet .ey{stroke:var(--nape)}
+.pet .zz{fill:var(--nape);animation:zz 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.pet .br{animation:br 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes br{50%{transform:scale(1.015,1.05)}}
+@keyframes zz{0%,15%{opacity:0;transform:translateY(4px)}45%{opacity:.9}85%,100%{opacity:0;transform:translateY(-6px)}}
+.plant{width:clamp(44px,11vw,64px);aspect-ratio:60/80;height:auto}
+/* scene 1: cat café (warm evening, pendant lamps) */
+.sc-night{background:repeating-linear-gradient(90deg,#ffffff07 0 26px,#0000 26px 52px),linear-gradient(180deg,#24140d,#46291b 50%,#3a2217)}
+.lamp{position:absolute;top:-6px;width:56px;height:136px;transform-origin:50% 0;animation:sway 7s ease-in-out infinite alternate}
+.lamp::after{content:"";position:absolute;left:50%;top:84px;width:200px;height:200px;margin-left:-100px;border-radius:50%;background:radial-gradient(circle,#ffcf7a40,#ffcf7a14 40%,transparent 70%)}
+.lamp svg{position:relative!important;width:100%;height:100%;z-index:1}
+.lamp.l1{left:max(1%,calc(50% - 380px))}.lamp.l2{right:max(1%,calc(50% - 380px));height:110px;animation-duration:8.5s;animation-delay:-3s}
+.lamp.l3,.lamp.l4{display:none}
+@media (min-width:900px){.lamp.l3,.lamp.l4{display:block}.lamp.l3{left:calc(50% - 520px);height:100px;animation-delay:-5s}.lamp.l4{right:calc(50% - 520px);animation-delay:-1s}}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+#scene .shelf{display:none;left:calc(50% - 560px);top:38%;width:230px;height:74px}
+@media (min-width:980px){#scene .shelf{display:block}}
+.wains{position:absolute;left:0;right:0;bottom:0;height:22vh;min-height:120px;
+ background:linear-gradient(180deg,#7a4a2c 0 7px,#2a170e 7px 10px,transparent 10px),repeating-linear-gradient(90deg,#4f2e1c 0 64px,#3b2113 64px 68px,#5a3522 68px 70px),#4f2e1c}
+.floor{position:absolute;left:0;right:0;bottom:0;height:6vh;min-height:30px;background:repeating-linear-gradient(90deg,#6e4128 0 90px,#55301c 90px 92px),linear-gradient(#2a170e,#2a170e);box-shadow:0 -3px 0 #2a170e,inset 0 6px 10px #0006}
+.sc-night .pet{right:max(3%,calc(50% - 360px));bottom:calc(6vh - 6px)}
+.sc-night .plant{left:max(3%,calc(50% - 350px));bottom:calc(6vh - 2px)}
+/* window scenes (rainy + snowy): glass pane with outside view, painted frame, sill */
+.pane{position:absolute;top:3vh;bottom:24vh;left:max(3vw,calc(50% - 460px));right:max(3vw,calc(50% - 460px));overflow:hidden;
+ border:14px solid var(--frame);border-radius:8px;background:linear-gradient(180deg,var(--out1),var(--out2));box-shadow:0 0 0 2px #0003,0 8px 24px #0005,inset 0 0 40px #0004}
+.pane::after{content:"";position:absolute;inset:0;z-index:4;background:linear-gradient(90deg,transparent calc(50% - 5px),var(--frame) calc(50% - 5px) calc(50% + 5px),transparent 0),linear-gradient(transparent calc(42% - 5px),var(--frame) calc(42% - 5px) calc(42% + 5px),transparent 0)}
+.pane::before{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(115deg,transparent 30%,#ffffff12 40%,transparent 48%,transparent 62%,#ffffff0c 68%,transparent 74%)}
+.far{position:absolute;left:0;right:0;bottom:0;height:96px;background-repeat:repeat-x;background-position:0 100%}
+.sill{position:absolute;bottom:calc(24vh - 18px);height:20px;left:calc(max(3vw,50% - 460px) - 12px);right:calc(max(3vw,50% - 460px) - 12px);border-radius:4px;background:linear-gradient(180deg,var(--frame),color-mix(in srgb,var(--frame),#000 25%));box-shadow:0 8px 14px #0006,inset 0 2px 0 #ffffff40;z-index:2}
+.sc-dawn .pet,.sc-winter .pet{left:max(5vw,calc(50% - 440px));bottom:calc(24vh - 4px)}
+.sc-dawn .plant{right:max(6vw,calc(50% - 430px));bottom:calc(24vh - 1px);z-index:3}
+.sc-dawn{--frame:#6f8f8e;--out1:#5b6f88;--out2:#9db0c2;background:radial-gradient(circle at 50% 50%,#ffffff08 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(180deg,#34404f,#3e4b5c)}
+.far.roofs{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='96'%3E%3Cpath fill='%23708399' d='M0 96V52l22-18 22 18v-8h12V34h8v14l20-16 24 20V40h30v12l18-15 20 15v-6h14v50z'/%3E%3Cpath fill='%2356697f' d='M0 96V70h34l14-12 14 12h40V62h26v8l22-14 22 14h48v26z'/%3E%3Cg fill='%23f6d48a' opacity='.75'%3E%3Crect x='16' y='58' width='6' height='7'/%3E%3Crect x='116' y='52' width='6' height='7'/%3E%3Crect x='170' y='76' width='6' height='7'/%3E%3C/g%3E%3C/svg%3E")}
+.rain{position:absolute;left:-20%;right:-20%;top:-180px;bottom:0;background-image:
+ radial-gradient(1px 11px at 12px 30px,#e3eefacc,transparent),radial-gradient(1px 8px at 52px 120px,#e3eefaaa,transparent),radial-gradient(1px 12px at 90px 64px,#e3eefacc,transparent),
+ radial-gradient(1px 7px at 124px 150px,#e3eefa99,transparent),radial-gradient(1px 10px at 148px 10px,#e3eefabb,transparent),radial-gradient(1px 9px at 70px 170px,#e3eefa99,transparent);
+ background-size:160px 180px;animation:rain .7s linear infinite;will-change:transform}
+.rain.r2{animation-duration:1.1s;opacity:.55;background-size:210px 180px}
+@keyframes rain{from{transform:skewX(-12deg) translateY(0)}to{transform:skewX(-12deg) translateY(180px)}}
+.drops{position:absolute;inset:0;z-index:2;background-image:
+ radial-gradient(3px 4px at 14% 22%,#ffffff55,transparent),radial-gradient(2px 3px at 32% 64%,#ffffff44,transparent),radial-gradient(3px 4px at 58% 30%,#ffffff4d,transparent),
+ radial-gradient(2px 3px at 74% 72%,#ffffff44,transparent),radial-gradient(3px 4px at 88% 18%,#ffffff55,transparent),radial-gradient(2px 3px at 46% 86%,#ffffff40,transparent),
+ radial-gradient(2px 3px at 8% 80%,#ffffff40,transparent),radial-gradient(3px 4px at 66% 52%,#ffffff44,transparent)}
+/* snowy window */
+.sc-winter{--frame:#7a4a2c;--out1:#0e1b38;--out2:#2c4a7a;background:repeating-linear-gradient(90deg,#ffffff06 0 3px,transparent 3px 28px),linear-gradient(180deg,#3d2531,#4a2c36)}
+.sc-winter .moon{top:24px;right:16%;width:40px;height:40px}
+.sc-winter .moon::before{left:22px;top:9px;width:8px;height:8px}.sc-winter .moon::after{left:11px;top:23px;width:6px;height:6px}
+.sc-winter .stars{opacity:.8}
+.far.snowroofs{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='96'%3E%3Cpath fill='%23243a63' d='M0 96V54l26-20 26 20v42zM70 96V46l30-24 30 24v50zM150 96V58l22-16 22 16v38zM204 96V50l18-14 18 14v46z'/%3E%3Cpath fill='%23eef4ff' d='M-2 56l28-22 28 22-6 2-22-17-22 17zM68 48l32-26 32 26-6 2-26-20-26 20zM148 60l24-18 24 18-6 2-18-13-18 13zM202 52l20-16 20 16-6 2-14-11-14 11z'/%3E%3Cg fill='%23ffd27a'%3E%3Crect x='20' y='62' width='7' height='8' rx='1'/%3E%3Crect x='94' y='56' width='8' height='9' rx='1'/%3E%3Crect x='94' y='74' width='8' height='9' rx='1'/%3E%3Crect x='168' y='68' width='7' height='8' rx='1'/%3E%3Crect x='216' y='60' width='6' height='7' rx='1'/%3E%3C/g%3E%3Crect y='88' width='240' height='8' fill='%23eef4ff'/%3E%3C/svg%3E")}
+.snow{position:absolute;left:0;right:0;top:-200px;bottom:0;background-image:radial-gradient(2px 2px at 10% 20%,#fff,transparent),radial-gradient(2.5px 2.5px at 30% 60%,#fffc,transparent),radial-gradient(2px 2px at 55% 35%,#fff,transparent),radial-gradient(3px 3px at 75% 75%,#fffb,transparent),radial-gradient(2px 2px at 90% 15%,#fff,transparent),radial-gradient(2px 2px at 45% 90%,#fffa,transparent);background-size:160px 200px;animation:snow 9s linear infinite;will-change:transform}
+.snow.s2{background-size:230px 200px;animation-duration:14s;opacity:.7}
+@keyframes snow{to{transform:translateY(200px)}}
+.mug{right:max(7vw,calc(50% - 420px));bottom:calc(24vh - 2px);width:38px;height:38px;z-index:3}
+.steam{animation:steam 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes steam{0%{opacity:0;transform:translateY(3px)}50%{opacity:.9}100%{opacity:0;transform:translateY(-4px)}}
+/* scene 3: sunny garden */
+.sun{position:absolute;top:58px;right:max(8%,calc(50% - 330px));width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 45% 40%,#fffdf0,#ffe98f 60%,#ffd35c);box-shadow:0 0 40px 12px #fff3b055}
+.sun::before{content:"";position:absolute;inset:-22px;border-radius:50%;background:repeating-conic-gradient(#fff2a855 0 8deg,transparent 8deg 30deg);-webkit-mask:radial-gradient(circle,transparent 40px,#000 41px);mask:radial-gradient(circle,transparent 40px,#000 41px);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.cloud{position:absolute;width:150px;height:46px;border-radius:30px;background:#ffffffd9;box-shadow:30px -18px 0 4px #ffffffd9,70px -8px 0 0 #ffffffd9;animation:drift 50s linear infinite alternate}
+.cloud.c1{top:21vh;left:-96px}.cloud.c2{top:9vh;left:calc(100% - 120px);transform:scale(.7);animation-duration:70s;opacity:.85}
+@keyframes drift{to{transform:translateX(60px)}}
+.cloud.c2{animation-name:drift2}@keyframes drift2{from{transform:scale(.7)}to{transform:scale(.7) translateX(-70px)}}
+.hills{position:absolute;left:-10%;right:-10%;bottom:0;height:30vh;background:radial-gradient(60% 70% at 20% 100%,#7cc96b 98%,transparent 100%),radial-gradient(60% 60% at 80% 100%,#6bbb5e 98%,transparent 100%)}
+.fence{position:absolute;left:0;right:0;bottom:9vh;height:62px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='62'%3E%3Crect y='20' width='26' height='6' fill='%23e9dfca'/%3E%3Crect y='42' width='26' height='6' fill='%23e9dfca'/%3E%3Cpath d='M5 62V12l7-9 7 9v50z' fill='%23fffaf0'/%3E%3Cpath d='M17 62V12l2 2v48z' fill='%23d9cdb4'/%3E%3C/svg%3E") repeat-x 0 100%}
+.lawn{position:absolute;left:0;right:0;bottom:0;height:9vh;min-height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='40'%3E%3Cg fill='%23ff8fb8'%3E%3Ccircle cx='10' cy='12' r='3'/%3E%3Ccircle cx='62' cy='28' r='3'/%3E%3C/g%3E%3Cg fill='%23fff6a8'%3E%3Ccircle cx='38' cy='20' r='3'/%3E%3Ccircle cx='82' cy='8' r='2.5'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='24' cy='34' r='2.5'/%3E%3C/g%3E%3Cg fill='%23ffd23f'%3E%3Ccircle cx='10' cy='12' r='1.2'/%3E%3Ccircle cx='62' cy='28' r='1.2'/%3E%3Ccircle cx='24' cy='34' r='1'/%3E%3C/g%3E%3C/svg%3E") repeat,linear-gradient(180deg,#4fae4a,#3d9a3c);box-shadow:0 -4px 0 #5cbf55}
+.sc-spring .pet{left:max(4%,calc(50% - 360px));bottom:calc(9vh - 16px)}
+.flowers{right:max(4%,calc(50% - 350px));bottom:calc(9vh - 6px);width:70px;height:56px;z-index:2}
+/* scene 5: rooftop night */
+.city{position:absolute;left:0;right:0;bottom:11vh;height:130px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='130'%3E%3Cpath fill='%23161a40' d='M0 130V60h34V40h26v30h22V20h30v50h18V50h36v80zM196 130V36h28v24h36v70z'/%3E%3Cg fill='%23ffd98a' opacity='.8'%3E%3Crect x='8' y='70' width='5' height='6'/%3E%3Crect x='42' y='50' width='5' height='6'/%3E%3Crect x='92' y='32' width='5' height='6'/%3E%3Crect x='100' y='56' width='5' height='6'/%3E%3Crect x='140' y='62' width='5' height='6'/%3E%3Crect x='206' y='48' width='5' height='6'/%3E%3Crect x='236' y='72' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 100%}
+.roof{position:absolute;left:-2%;right:-2%;bottom:0;height:11vh;min-height:56px;border-top:5px solid #4a3b66;
+ background:radial-gradient(13px 10px at 50% 0,#ffffff12 60%,transparent 64%) 0 0/24px 14px,radial-gradient(13px 10px at 50% 0,#ffffff12 60%,transparent 64%) 12px 7px/24px 14px,linear-gradient(180deg,#352a4c,#241c38)}
+.chim{position:absolute;bottom:calc(11vh - 2px);width:30px;height:58px;background:repeating-linear-gradient(180deg,#6b3b3b 0 8px,#5a3030 8px 10px);box-shadow:inset -6px 0 0 #0003}
+.chim::before{content:"";position:absolute;left:-4px;right:-4px;top:-6px;height:8px;border-radius:2px;background:#4a2a2a}
+.chim.h1{left:max(10%,calc(50% - 420px))}.chim.h2{right:max(30%,calc(50% - 600px));height:44px}
+.lights{position:absolute;left:0;right:0;top:0;height:90px;width:100%}
+.sc-aurora .pet{right:max(4%,calc(50% - 440px));bottom:calc(11vh - 8px)}
 #petals{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
-#petals i{position:absolute;top:-30px;width:var(--z);height:calc(var(--z)*.7);border-radius:60% 0 60% 0;background:var(--k);opacity:.95;animation:fall var(--t) linear forwards}
+#petals i{position:absolute;top:-30px;width:var(--z);height:var(--z);border-radius:32%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--k),#fff 40%),var(--k) 60%);opacity:.95;animation:fall var(--t) linear forwards}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r));opacity:.2}}
-#toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-10px);z-index:21;padding:10px 20px;border-radius:18px;background:#0d1033dd;box-shadow:0 0 0 2px #ff9ed2aa,0 10px 30px #0008;text-align:center;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;white-space:nowrap}
-#toast small{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#ffd6ea}
+#toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-10px);z-index:21;padding:10px 22px 12px;border-radius:12px;background:#22302a;border:5px solid #a8743f;box-shadow:inset 0 0 0 1px #0006,0 12px 30px #0009;text-align:center;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;white-space:nowrap;color:#f6f2e6}
+#toast small{display:block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#ffd8a8}
 #toast b{font-size:24px}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-#scene svg{position:absolute;left:0;bottom:0;width:100%;height:34vh;min-height:180px}
 /* ---------- layout ---------- */
 main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:12px 14px 28px;display:flex;flex-direction:column;gap:10px;min-height:100%}
 header{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .brand{display:flex;align-items:center;gap:8px}
-.brand svg{width:40px;height:40px;flex:none}
-h1{margin:0;font-size:22px;font-weight:800;line-height:1;letter-spacing:.3px;color:#fff;text-shadow:0 2px 0 #0006}
-h1 small{display:block;font-size:12px;font-weight:600;color:var(--soft);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px}
-#best{display:flex;gap:6px;align-items:center;padding:4px 12px 4px 8px;min-height:36px;border-radius:99px;background:#0d103399;box-shadow:inset 0 0 0 2px #ffc93c55;color:var(--gold);font-size:20px;font-weight:800}
+.brand svg{width:42px;height:42px;flex:none;filter:drop-shadow(0 2px 2px #0006)}
+h1{margin:0;font-size:22px;font-weight:800;line-height:1;letter-spacing:.3px;color:#fff;text-shadow:0 2px 0 #0007,0 0 12px #0006}
+h1 small{display:block;font-size:12px;font-weight:600;color:var(--soft);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px;text-shadow:0 1px 2px #000a}
+#best{display:flex;gap:6px;align-items:center;padding:4px 12px 4px 8px;min-height:40px;border-radius:99px;background:var(--panel);box-shadow:inset 0 0 0 2px #ffc65c55;color:var(--gold);font-size:20px;font-weight:800}
 #best svg{width:20px;height:20px}
 .scorebox{position:relative;text-align:center;line-height:1}
-#reset{display:flex;align-items:center;gap:6px;min-height:40px;padding:4px 14px 4px 10px;font-size:15px;border-radius:99px;color:#fff;background:linear-gradient(180deg,#5d64c8,#4248a0);box-shadow:0 3px 0 #252a66,0 6px 12px #0005}
-#reset:active{transform:translateY(2px);box-shadow:0 1px 0 #252a66}
+#reset{display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px 4px 10px;font-size:15px;border-radius:99px}
 #reset svg{width:18px;height:18px;flex:none}#reset small{font-size:14px;font-weight:800;line-height:1;white-space:nowrap}
-#streak{position:absolute;right:0;top:50%;transform:translateY(-30%);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px 5px;border-radius:14px;background:#0d103399;box-shadow:inset 0 0 0 2px #ff9ed266;color:#ffd6ea;font-size:14px;font-weight:800;line-height:1;opacity:0;transition:opacity .2s,transform .2s}
+#streak{position:absolute;right:0;top:50%;transform:translateY(-30%);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px 5px;border-radius:14px;background:var(--panel);box-shadow:inset 0 0 0 2px #ffb3c466;color:#ffe0e8;font-size:14px;font-weight:800;line-height:1;opacity:0;transition:opacity .2s,transform .2s}
 #streak.on{opacity:1}
 #streak.up{animation:sup .4s ease-out}
 @keyframes sup{40%{transform:translateY(-30%) scale(1.25)}}
-#streak b{display:flex;align-items:center;gap:4px;font-size:20px;color:#fff;text-shadow:0 0 10px #ff9ed2}
+#streak b{display:flex;align-items:center;gap:4px;font-size:20px;color:#fff;text-shadow:0 0 10px #ff9fb5}
 #streak svg{width:18px;height:18px}
 #streak .d{display:flex;gap:4px}
-#streak .d i{width:7px;height:7px;border-radius:50%;background:#ff9ed2;box-shadow:0 0 6px #ff9ed2}
+#streak .d i{width:7px;height:7px;border-radius:50%;background:#ffb3c4;box-shadow:0 0 6px #ff9fb5}
 #streak .d i.x{background:#ffffff26;box-shadow:none}
 #streak small{font-size:11px;font-weight:600;color:var(--soft);letter-spacing:.5px}
-.scorebox span{display:block;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--soft);margin-bottom:2px}
+.scorebox span{display:block;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--soft);margin-bottom:2px;text-shadow:0 1px 2px #000a}
 #score{display:inline-block;font-size:60px;font-weight:800;color:var(--orange);
- background:linear-gradient(180deg,#ffd36b,#ff8a2b 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
- filter:drop-shadow(0 3px 0 #9c3f06) drop-shadow(0 0 14px #ff8a2b55);transition:transform .15s}
+ background:linear-gradient(180deg,#ffe2a0,#ffb04a 55%,#f07a2e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 3px 0 #6b3412) drop-shadow(0 0 12px #0007);transition:transform .15s}
 #score.pop{transform:scale(1.12)}
-.frame{position:relative;padding:8px;border-radius:22px;
- background:linear-gradient(180deg,#6d74dd,#3c418f 60%,#2b2f72);
- box-shadow:0 0 0 2px #0d1033,0 18px 40px #0009,0 0 60px #7b83ff22,inset 0 2px 0 #ffffff40}
+/* wooden café tray */
+.frame{position:relative;padding:9px;border-radius:22px;
+ background:repeating-linear-gradient(91deg,#ffffff0b 0 2px,transparent 2px 9px,#00000012 9px 11px,transparent 11px 21px,#ffffff06 21px 24px,transparent 24px 37px),linear-gradient(180deg,var(--wood1),var(--wood2) 55%,var(--wood3));
+ box-shadow:0 0 0 2px #2e180b,0 14px 32px #0009,inset 0 2px 0 #ffdcae70,inset 0 -3px 0 #4f2a14}
 #board{position:relative;display:grid;grid-template-columns:repeat(var(--n,8),1fr);gap:var(--g,3px);padding:6px;border-radius:14px;
- background:radial-gradient(circle at 50% 0,#22276a,var(--deep) 70%);box-shadow:inset 0 3px 12px #0008;aspect-ratio:1;touch-action:none}
-.c{position:relative;border-radius:6px;background:var(--cell);box-shadow:inset 0 2px 3px #0005,inset 0 -1px 0 #ffffff0d}
-/* glossy bevelled block */
-.b{--k:#ff7a7a;background:linear-gradient(180deg,color-mix(in srgb,var(--k),#fff 38%) 0%,var(--k) 46%,color-mix(in srgb,var(--k),#000 14%) 100%);
- box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--k),#000 38%),inset 0 2px 0 color-mix(in srgb,var(--k),#fff 60%),
- inset 2px 0 0 color-mix(in srgb,var(--k),#fff 22%),inset -2px 0 0 color-mix(in srgb,var(--k),#000 20%),0 2px 3px #0006}
-.b::after{content:"";position:absolute;left:16%;top:12%;width:36%;height:20%;border-radius:99px;background:linear-gradient(90deg,#fffd,#fff4);transform:rotate(-8deg)}
-.b::before{content:"";position:absolute;right:16%;bottom:20%;width:12%;height:12%;border-radius:50%;background:#fff6}
-#board.n12 .c,#ghost.n12 i{border-radius:4px}#board.n10 .c,#ghost.n10 i{border-radius:5px}
-.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:#0d103399;box-shadow:inset 0 0 0 1px #ffffff14}
+ background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--deep),#fff 7%),var(--deep) 75%);box-shadow:inset 0 3px 10px #000a,0 0 0 2px #4f2a14,0 1px 0 3px #ffd9a833;aspect-ratio:1;touch-action:none}
+/* empty cell: sunken felt */
+.c{position:relative;border-radius:26%;background:radial-gradient(#ffffff0c .6px,transparent .9px) 0 0/3px 3px,var(--cell);box-shadow:inset 0 2px 3px #0007,inset 0 -1px 0 #ffffff14}
+/* soft stitched cushion block */
+.b{--k:#ff8a7a;border-radius:30%;
+ background:radial-gradient(130% 130% at 30% 22%,color-mix(in srgb,var(--k),#fff 48%) 0%,var(--k) 40%,color-mix(in srgb,var(--k),#000 18%) 100%);
+ box-shadow:inset 0 -2px 2px color-mix(in srgb,var(--k),#000 32%),inset 0 1.5px 1px color-mix(in srgb,var(--k),#fff 60%),0 2px 2px #0006}
+.b::before{content:"";position:absolute;inset:15%;border-radius:26%;border:1px dashed color-mix(in srgb,var(--k),#000 34%);opacity:.8}
+.b::after{content:"";position:absolute;left:50%;top:50%;width:14%;height:14%;margin:-7% 0 0 -7%;border-radius:50%;background:color-mix(in srgb,var(--k),#000 26%);box-shadow:0 1px 0 color-mix(in srgb,var(--k),#fff 55%)}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--rim)}
 .modes button{min-height:44px;padding:4px 6px;font-size:15px;line-height:1.1;border-radius:12px;color:var(--soft);background:transparent;box-shadow:none}
 .modes button small{display:block;font-size:12px;font-weight:600;opacity:.8}
-.modes button[aria-selected=true]{color:#3a1d00;background:linear-gradient(180deg,#ffe08a,var(--gold));box-shadow:0 3px 0 #b88a12}
+.modes button[aria-selected=true]{color:#4a2410;background:linear-gradient(180deg,#ffe4ae,#f5b85e);box-shadow:0 3px 0 #a5662a}
 .modes button:active{transform:none}
 .hdr{display:flex;align-items:center;gap:8px}
 /* placement preview */
 .c.ok{background:color-mix(in srgb,var(--k),transparent 45%);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--k),#fff 40%)}
-.c.will{z-index:1;background:linear-gradient(180deg,color-mix(in srgb,var(--wk),#fff 45%) 0%,var(--wk) 46%,color-mix(in srgb,var(--wk),#000 12%) 100%);
- box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--wk),#000 35%),inset 0 2px 0 color-mix(in srgb,var(--wk),#fff 65%),0 0 10px 2px color-mix(in srgb,var(--wk),#fff 30%);
+.c.will{z-index:1;border-radius:30%;background:radial-gradient(130% 130% at 30% 22%,color-mix(in srgb,var(--wk),#fff 55%) 0%,var(--wk) 42%,color-mix(in srgb,var(--wk),#000 12%) 100%);
+ box-shadow:inset 0 -2px 2px color-mix(in srgb,var(--wk),#000 30%),inset 0 1.5px 1px color-mix(in srgb,var(--wk),#fff 65%),0 0 10px 2px color-mix(in srgb,var(--wk),#fff 30%);
  animation:will .42s ease-in-out infinite alternate;animation-delay:var(--wd,0s)}
-.c.will::after{content:"";position:absolute;left:16%;top:12%;width:36%;height:20%;border-radius:99px;background:linear-gradient(90deg,#fffd,#fff4);transform:rotate(-8deg)}
+.c.will::before{content:"";position:absolute;inset:15%;border-radius:26%;border:1px dashed color-mix(in srgb,var(--wk),#000 34%);opacity:.8}
+.c.will::after{content:"";position:absolute;left:50%;top:50%;width:14%;height:14%;margin:-7% 0 0 -7%;border-radius:50%;background:color-mix(in srgb,var(--wk),#000 26%);box-shadow:0 1px 0 color-mix(in srgb,var(--wk),#fff 55%)}
 @keyframes will{from{transform:translateY(0) scale(1)}to{transform:translateY(-5px) scale(1.06)}}
 .c.clr{animation:clr .3s ease-in forwards;z-index:2}
-@keyframes clr{0%{filter:brightness(2.2)}40%{transform:scale(1.12);filter:brightness(2.2)}100%{transform:scale(.1) rotate(25deg);opacity:0}}
-.place:not(.clr){animation:pl .22s ease-out}
-@keyframes pl{0%{transform:scale(.7)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes clr{0%{filter:brightness(1.8)}40%{transform:scale(1.14);filter:brightness(1.8)}100%{transform:scale(.1) rotate(25deg);opacity:0}}
+.place:not(.clr){animation:pl .24s ease-out}
+@keyframes pl{0%{transform:scale(.7,.6)}60%{transform:scale(1.1,.94)}100%{transform:scale(1)}}
 /* sparkles */
 #fx{position:absolute;inset:0;pointer-events:none;z-index:5}
-#fx i{position:absolute;width:var(--z);height:var(--z);margin:calc(var(--z)/-2);border-radius:3px;background:var(--k);box-shadow:0 0 8px var(--k);animation:spark .65s cubic-bezier(.2,.7,.4,1) forwards}
+#fx i{position:absolute;width:var(--z);height:var(--z);margin:calc(var(--z)/-2);border-radius:35%;background:var(--k);box-shadow:0 0 8px var(--k);animation:spark .65s cubic-bezier(.2,.7,.4,1) forwards}
 #fx i.st{background:#fff;border-radius:50%;box-shadow:0 0 10px #ffe8a3}
 @keyframes spark{0%{transform:translate(0,0) scale(1) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2) rotate(240deg);opacity:0}}
 /* tray */
 #tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-height:124px;align-items:center;touch-action:none;
- padding:6px;border-radius:18px;background:#0d103366;box-shadow:inset 0 0 0 1px #ffffff14}
+ padding:6px;border-radius:18px;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--rim)}
 .slot{position:relative;display:flex;justify-content:center;align-items:center;height:112px;border-radius:14px;cursor:grab;transition:transform .15s}
 .slot[data-i]:hover{transform:translateY(-2px)}
-.slot[data-i]::before{content:"";position:absolute;inset:auto 18% 10px;height:10px;border-radius:50%;background:#0006;filter:blur(4px)}
+.slot[data-i]::before{content:"";position:absolute;inset:auto 18% 10px;height:10px;border-radius:50%;background:radial-gradient(closest-side,#0007,transparent)}
 .slot:focus-visible{outline:3px solid var(--gold)}
 .slot.off .p{opacity:.3;filter:grayscale(.8)}
 .p{position:relative;display:grid;gap:2px}
-.p i{position:relative;width:var(--s);height:var(--s);border-radius:4px}
-.p i.b{box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--k),#000 38%),inset 0 1px 0 color-mix(in srgb,var(--k),#fff 60%),0 2px 2px #0005}
-.p i.b::before{display:none}
+.p i{position:relative;width:var(--s);height:var(--s);border-radius:30%}
+.p i.b{box-shadow:inset 0 -1.5px 1.5px color-mix(in srgb,var(--k),#000 32%),inset 0 1px 1px color-mix(in srgb,var(--k),#fff 60%),0 2px 2px #0005}
+.p i.b::after{width:16%;height:16%;margin:-8% 0 0 -8%}
 .slot.in{animation:in .3s ease-out backwards}
 .slot.in:nth-child(2){animation-delay:.06s}.slot.in:nth-child(3){animation-delay:.12s}
 @keyframes in{from{transform:translateY(16px) scale(.6);opacity:0}}
 #ghost{position:fixed;left:0;top:0;pointer-events:none;display:grid;gap:var(--g,3px);z-index:9;will-change:transform;contain:layout style}
-#ghost i.b{box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--k),#000 38%),inset 0 2px 0 color-mix(in srgb,var(--k),#fff 60%),0 8px 10px #0007}
-#ghost i{position:relative;border-radius:6px}
+#ghost i.b{box-shadow:inset 0 -2px 2px color-mix(in srgb,var(--k),#000 32%),inset 0 1.5px 1px color-mix(in srgb,var(--k),#fff 60%),0 8px 10px #0007}
+#ghost i{position:relative;border-radius:30%}
 /* game over card */
-#over{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:16px;background:#0b0d2acc;border-radius:14px;z-index:6;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#over{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:16px;background:#1a0f0acc;border-radius:14px;z-index:6;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 #over.on{display:flex;animation:fade .3s ease-out}
 @keyframes fade{from{opacity:0}}
-.card{position:relative;width:min(280px,100%);padding:26px 18px 18px;border-radius:20px;text-align:center;
- background:linear-gradient(180deg,#3d4396,#262a68);box-shadow:0 0 0 2px #7b83ff66,0 20px 40px #000a,inset 0 2px 0 #ffffff30;animation:card .45s cubic-bezier(.2,1.4,.4,1)}
+.card{position:relative;width:min(280px,100%);padding:30px 18px 18px;border-radius:20px;text-align:center;
+ background:radial-gradient(circle at 50% 0,#ffffff12,transparent 60%),linear-gradient(180deg,#5a3624,#3a2116);box-shadow:0 0 0 2px #e9b98066,0 0 0 6px #2a170e,0 20px 40px #000a,inset 0 2px 0 #ffffff26;animation:card .45s cubic-bezier(.2,1.4,.4,1)}
 @keyframes card{from{transform:translateY(30px) scale(.85);opacity:0}}
-.card svg{position:absolute;left:50%;top:-34px;width:60px;height:60px;transform:translateX(-50%)}
+.card>svg{position:absolute;left:50%;top:-38px;width:66px;height:66px;transform:translateX(-50%);filter:drop-shadow(0 3px 3px #0007)}
 .card b{display:block;font-size:28px;line-height:1.1;margin-top:6px}
-.card p{margin:4px 0 0;color:var(--soft);font-size:14px;letter-spacing:1px;text-transform:uppercase}
-#final{display:block;font-size:52px;font-weight:800;line-height:1.1;color:var(--gold);text-shadow:0 3px 0 #8a5a00}
-#rec{display:none;margin:2px auto 0;width:max-content;padding:2px 12px;border-radius:99px;background:var(--gold);color:#3a1d00;font-weight:800;font-size:14px}
+.card p{margin:4px 0 0;color:#f3dcc2;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+#final{display:block;font-size:52px;font-weight:800;line-height:1.1;color:var(--gold);text-shadow:0 3px 0 #7a4210}
+#rec{display:none;margin:2px auto 0;width:max-content;padding:2px 12px;border-radius:99px;background:var(--gold);color:#4a2410;font-weight:800;font-size:14px}
 #rec.on{display:block;animation:pl .4s ease-out .3s backwards}
 .card .bestline{margin:6px 0 14px;font-size:15px;text-transform:none;letter-spacing:0}
-button{font:inherit;font-weight:800;font-size:18px;color:#3a1d00;background:linear-gradient(180deg,#ffe08a,var(--gold));border:0;border-radius:14px;padding:10px 26px;min-height:48px;cursor:pointer;box-shadow:0 4px 0 #b88a12,0 8px 16px #0006;transition:transform .1s}
-button:active{transform:translateY(3px);box-shadow:0 1px 0 #b88a12}
+button{font:inherit;font-weight:800;font-size:18px;color:#4a2410;background:linear-gradient(180deg,#ffe4ae,#f5b85e);border:0;border-radius:14px;padding:10px 26px;min-height:48px;cursor:pointer;box-shadow:0 4px 0 #a5662a,0 8px 16px #0006;transition:transform .1s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #a5662a}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* cocoa buttons */
+#reset,.row button,.row button#snd{color:#fff7ec;background:linear-gradient(180deg,#bd7d4e,#8b5130);box-shadow:0 3px 0 #4a2712,0 6px 12px #0005,inset 0 1px 0 #ffd6a866}
+#reset:active,.row button:active{transform:translateY(2px);box-shadow:0 1px 0 #4a2712,inset 0 1px 0 #ffd6a866}
 .row .btns{display:flex;gap:6px;flex:none}
-#flw{display:flex;align-items:center;gap:4px;min-height:44px;padding:4px 12px 4px 8px;font-size:16px;color:#fff;background:#0d103399;box-shadow:inset 0 0 0 2px #ff9ed288;border-radius:99px}
-#flw svg{width:20px;height:20px}#flw.pop{animation:pl .5s ease-out}
-#flw i{font-style:normal;font-size:12px;color:#ffd6ea;margin-left:2px}
-#prog{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto;background:#0b0d2ae8}
+.row button#flw{display:flex;align-items:center;gap:4px;min-height:44px;padding:4px 12px 4px 8px;font-size:16px;color:#fff;background:var(--panel);box-shadow:inset 0 0 0 2px #ffc65c88;border-radius:99px}
+#flw .fi{display:block;width:24px;height:24px}#flw .fi svg{width:24px;height:24px;display:block}#flw.pop{animation:pl .5s ease-out}
+#flw i{font-style:normal;font-size:12px;color:#ffe0a8;margin-left:2px}
+#prog{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto;background:#140b07e8}
 #prog[hidden]{display:none}
 #prog .card{width:min(420px,100%);text-align:start;padding:18px 16px 16px;animation:none;margin:auto 0}
 #prog h2{margin:0 0 4px;font-size:22px;line-height:1.1}
-#prog h3{margin:16px 0 8px;font-size:16px;color:#ffd6ea}
-#prog .meta{color:var(--soft);font-size:14px}
-.goal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 10px;margin-bottom:6px;border-radius:12px;background:#0d103399}
+#prog h3{margin:16px 0 8px;font-size:16px;color:#ffc98a}
+#prog .meta{color:#f3dcc2;font-size:14px}
+.goal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 10px;margin-bottom:6px;border-radius:12px;background:#24140c99;box-shadow:inset 0 0 0 1px #f3c58a26}
 .goal .bar{grid-column:1/-1;height:6px;border-radius:3px;background:#ffffff1a;overflow:hidden}
-.goal .bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#ff9ed2,#ffd36b)}
-.goal.done{box-shadow:inset 0 0 0 2px #7dea9b88}.goal.done b{color:#7dea9b}
-.goal span{font-size:15px}.goal b{font-size:13px;color:#ffd6ea;white-space:nowrap}
+.goal .bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#ffb3c4,#ffc65c)}
+.goal.done{box-shadow:inset 0 0 0 2px #9fe0a088}.goal.done b{color:#9fe0a0}
+.goal span{font-size:15px}.goal b{font-size:13px;color:#ffe0a8;white-space:nowrap}
+.album{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.al{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:12px;background:#24140c99;box-shadow:inset 0 0 0 1px #f3c58a26;font-size:11px;line-height:1.2;text-align:center}
+.al svg{position:static;transform:none;width:40px;height:40px}.al b{font-size:12px;color:#ffe0a8}.al.no svg{filter:brightness(0) opacity(.35)}.al.no span{color:#c9ad92}
+.c.kt .cat,.p i.kt .cat,#ghost i.kt .cat{position:absolute;inset:6%;width:88%;height:88%;z-index:1;filter:drop-shadow(0 1px 1px #0006)}
+.c.kt::after,.p i.kt::after,#ghost i.kt::after{display:none}
+.hop{position:absolute;z-index:8;pointer-events:none;animation:hop 1.3s cubic-bezier(.3,.8,.4,1) forwards}
+.hop svg{width:100%;height:100%;filter:drop-shadow(0 3px 4px #0007)}
+@keyframes hop{0%{transform:translateY(0) scale(1)}25%{transform:translateY(-60%) scale(1.5)}55%{transform:translateY(-40%) scale(1.4) rotate(-8deg)}100%{transform:translateY(-260%) scale(.6);opacity:0}}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.stats div{padding:8px 10px;border-radius:12px;background:#0d103399;font-size:13px;color:var(--soft);line-height:1.2}
+.stats div{padding:8px 10px;border-radius:12px;background:#24140c99;box-shadow:inset 0 0 0 1px #f3c58a26;font-size:13px;color:#e8cfb4;line-height:1.2}
 .stats b{display:block;font-size:20px;color:#fff}
 #prog .close{width:100%;margin-top:14px}
-.row button#snd{flex:none;width:48px;min-height:44px;padding:0;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#5d64c8,#4248a0);box-shadow:0 3px 0 #252a66,0 6px 12px #0005}
+.row button#snd{flex:none;width:48px;min-height:44px;padding:0;display:grid;place-items:center}
 #snd svg{width:24px;height:24px}#snd[aria-pressed=true] .no,#snd[aria-pressed=false] .w{display:none}
-.ver{opacity:.45;font-size:11px;white-space:nowrap}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--soft);font-size:14px;line-height:1.3}
+.ver{opacity:.6;font-size:11px;white-space:nowrap}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--soft);font-size:14px;line-height:1.3;text-shadow:0 1px 2px #000c}
+.row>span:first-child{padding:4px 10px;border-radius:12px;background:var(--panel2)}
 .btns{display:flex;gap:8px;flex:none}
-.row button{flex:none;font-size:15px;padding:6px 14px;min-height:44px;background:linear-gradient(180deg,#5d64c8,#4248a0);color:#fff;box-shadow:0 3px 0 #252a66,0 6px 12px #0005}
-#combo{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:40px;font-weight:800;white-space:nowrap;color:var(--gold);text-shadow:0 3px 0 #8a5a00,0 0 20px #ffc93c88;pointer-events:none;opacity:0;z-index:7}
+.row button{flex:none;font-size:15px;padding:6px 14px;min-height:44px;text-shadow:none}
+#combo{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:40px;font-weight:800;white-space:nowrap;color:var(--gold);text-shadow:0 3px 0 #7a4210,0 0 20px #ffc65c88;pointer-events:none;opacity:0;z-index:7}
 #combo.on{animation:cb 0.9s ease-out}
-#combo small{display:block;font-size:22px;color:#fff;text-align:center;text-shadow:0 2px 0 #7a3fb0,0 0 16px #ff9ed2}
+#combo small{display:block;font-size:22px;color:#fff;text-align:center;text-shadow:0 2px 0 #8b5130,0 0 16px #ffb3c4}
 #combo.big{font-size:48px}#combo.big.on{animation:cb 1.8s ease-out}
 .frame.glow{animation:glow 1.2s ease-out}
-@keyframes glow{0%,100%{box-shadow:0 0 0 2px #0d1033,0 18px 40px #0009}30%{box-shadow:0 0 0 3px #fff6d6,0 0 50px 16px #ffd36b,0 0 120px 40px #ff9ed288}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 2px #2e180b,0 14px 32px #0009}30%{box-shadow:0 0 0 3px #fff6d6,0 0 50px 16px #ffd36b,0 0 120px 40px #ffb3c488}}
 @keyframes cb{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-90%)}}
-.owl-eye{animation:blink 5s infinite;transform-origin:center 50%;transform-box:fill-box}
+.blink{animation:blink 5s infinite;transform-origin:center 50%;transform-box:fill-box}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.ear{animation:ear 9s infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes ear{0%,80%,86%,100%{transform:rotate(0)}83%{transform:rotate(-12deg)}}
 h1{white-space:nowrap;font-size:clamp(17px,5.4vw,22px)}.hdr{flex:none}
-@media (max-width:340px){#reset small{display:none}#reset{padding:4px 10px}}
+@media (max-width:340px){#reset small{display:none}#reset{padding:4px 12px}}
 @media (max-width:420px){.brand>svg{display:none}}
 @media (max-width:380px){.brand svg{width:32px;height:32px}.brand{gap:6px}header{gap:6px}.hdr{gap:6px}#reset{padding:4px 10px 4px 8px;gap:4px}#reset small{font-size:13px}#best{padding:4px 10px 4px 6px;font-size:18px}#score{font-size:50px}h1{font-size:19px}.slot{height:100px}#tray{min-height:112px}}
+/* phones: the game fills the screen, so bring the napping cat and its props into the strip below the buttons */
+@media (max-width:600px){
+ .lamp{display:none}
+ .wains{height:12vh;min-height:70px}.floor{height:4vh;min-height:22px}
+ .pet{width:96px}.plant{width:40px}
+ .sc-night .pet{bottom:calc(max(4vh,22px) - 6px)}.sc-night .plant{bottom:calc(max(4vh,22px) - 2px)}
+ .pane{bottom:3vh;top:2vh}.sill{bottom:calc(3vh - 16px)}
+ .sc-dawn .pet,.sc-winter .pet{bottom:calc(3vh - 2px)}.sc-dawn .plant,.mug{bottom:calc(3vh + 1px)}
+ .lawn{height:5vh;min-height:30px}.fence{bottom:max(5vh,30px)}.hills{height:22vh}
+ .sc-spring .pet{bottom:4px}.flowers{bottom:6px;width:56px}
+ .roof{height:5vh;min-height:30px}.chim{bottom:calc(max(5vh,30px) - 2px)}.city{bottom:max(5vh,30px)}
+ .sc-aurora .pet{bottom:calc(max(5vh,30px) - 14px)}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(28px,env(safe-area-inset-bottom));padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
 </style>
 </head>
 <body>
 <div id="scene" aria-hidden="true">
-  <div class="stars"></div><div class="stars b2"></div><div class="moon"></div>
-  <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice">
-    <path d="M0 120 Q60 80 130 110 T260 96 T400 104 V200 H0Z" style="fill:var(--h1)"/>
-    <path d="M0 150 Q90 118 180 140 T400 132 V200 H0Z" style="fill:var(--h2)"/>
-    <g style="fill:var(--h3)">
-      <path d="M40 150v-22l14-12 14 12v22z"/><rect x="58" y="112" width="4" height="9"/>
-      <path d="M300 146v-26l17-14 17 14v26z"/><path d="M334 148v-16l10-9 10 9v16z"/>
-      <path d="M160 152v-18l11-10 11 10v18z"/>
-      <path d="M100 160l8-30 8 30z"/><path d="M226 158l9-34 9 34z"/><path d="M370 160l7-26 7 26z"/>
-    </g>
-    <g class="wins" style="fill:var(--win)"><rect class="w1" x="47" y="132" width="5" height="6" rx="1"/><rect class="w2" x="309" y="126" width="6" height="7" rx="1"/><rect class="w2" x="321" y="134" width="5" height="6" rx="1"/><rect class="w3" x="168" y="138" width="5" height="5" rx="1"/><rect class="w3" x="341" y="136" width="4" height="5" rx="1"/></g>
-    <path d="M0 172 Q120 156 220 170 T400 166 V200 H0Z" style="fill:var(--h4)"/>
-    <g class="x fl"><g fill="#ff9ed2"><circle cx="20" cy="168" r="3"/><circle cx="84" cy="176" r="2.5"/><circle cx="140" cy="170" r="3"/><circle cx="250" cy="174" r="2.5"/><circle cx="330" cy="170" r="3"/></g><g fill="#ffe48a"><circle cx="52" cy="178" r="2.5"/><circle cx="196" cy="172" r="3"/><circle cx="290" cy="178" r="2.5"/><circle cx="380" cy="174" r="3"/></g></g>
-      </svg>
-  <div class="x aur"></div><div class="x snow"></div>
+  <div class="x sc-night">
+    <svg class="shelf" viewBox="0 0 230 74"><rect x="0" y="60" width="230" height="8" rx="2" fill="#7a4a2c"/><path d="M20 68h8l-6 6zM202 68h8l-2 6z" fill="#5a3420"/><rect x="14" y="30" width="22" height="30" rx="4" fill="#e8d9c0"/><rect x="14" y="40" width="22" height="8" fill="#c96f5a"/><rect x="44" y="22" width="24" height="38" rx="5" fill="#9fc7c0aa"/><rect x="47" y="34" width="18" height="24" rx="3" fill="#6b3d22"/><path d="M80 44h22v10a6 6 0 0 1-6 6h-10a6 6 0 0 1-6-6z" fill="#f3efe6"/><path d="M102 47h3a3.5 3.5 0 0 1 0 7h-3" stroke="#f3efe6" stroke-width="2.5" fill="none"/><path d="M112 46h20v8a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z" fill="#ffb3a1"/><path d="M150 60h26l-3-16h-20z" fill="#c8693f"/><g fill="#6bb35f"><circle cx="156" cy="38" r="8"/><circle cx="168" cy="34" r="9"/><circle cx="164" cy="44" r="7"/></g><rect x="186" y="18" width="34" height="42" rx="3" fill="#f2e3c6"/><rect x="190" y="22" width="26" height="34" rx="2" fill="#8fb7d9"/><path d="M195 52q-2-10 8-12 10 2 8 12z" fill="#2a1a12"/><path d="M196 43l1-5 3 3zM210 43l-1-5-3 3z" fill="#2a1a12"/></svg>
+    <div class="lamp l1"><svg viewBox="0 0 56 136"><path d="M28 0v88" stroke="#140a06" stroke-width="1.6"/><rect x="24" y="82" width="8" height="8" rx="2" fill="#3a2418"/><path d="M8 112q0-24 20-24t20 24z" fill="#d99a5b"/><path d="M8 112q0-24 20-24 7 0 11 4-17 0-23 20z" fill="#f1c088"/><ellipse cx="28" cy="112" rx="20" ry="3.5" fill="#7a4a2a"/><ellipse cx="28" cy="114" rx="8" ry="4.5" fill="#fff3cc"/></svg></div><div class="lamp l2"><svg viewBox="0 0 56 136"><path d="M28 0v88" stroke="#140a06" stroke-width="1.6"/><rect x="24" y="82" width="8" height="8" rx="2" fill="#3a2418"/><path d="M8 112q0-24 20-24t20 24z" fill="#d99a5b"/><path d="M8 112q0-24 20-24 7 0 11 4-17 0-23 20z" fill="#f1c088"/><ellipse cx="28" cy="112" rx="20" ry="3.5" fill="#7a4a2a"/><ellipse cx="28" cy="114" rx="8" ry="4.5" fill="#fff3cc"/></svg></div><div class="lamp l3"><svg viewBox="0 0 56 136"><path d="M28 0v88" stroke="#140a06" stroke-width="1.6"/><rect x="24" y="82" width="8" height="8" rx="2" fill="#3a2418"/><path d="M8 112q0-24 20-24t20 24z" fill="#d99a5b"/><path d="M8 112q0-24 20-24 7 0 11 4-17 0-23 20z" fill="#f1c088"/><ellipse cx="28" cy="112" rx="20" ry="3.5" fill="#7a4a2a"/><ellipse cx="28" cy="114" rx="8" ry="4.5" fill="#fff3cc"/></svg></div><div class="lamp l4"><svg viewBox="0 0 56 136"><path d="M28 0v88" stroke="#140a06" stroke-width="1.6"/><rect x="24" y="82" width="8" height="8" rx="2" fill="#3a2418"/><path d="M8 112q0-24 20-24t20 24z" fill="#d99a5b"/><path d="M8 112q0-24 20-24 7 0 11 4-17 0-23 20z" fill="#f1c088"/><ellipse cx="28" cy="112" rx="20" ry="3.5" fill="#7a4a2a"/><ellipse cx="28" cy="114" rx="8" ry="4.5" fill="#fff3cc"/></svg></div>
+    <div class="wains"></div><div class="floor"></div>
+    <svg class="plant" viewBox="0 0 60 80" style="position:absolute"><g fill="#5fae5a"><path d="M30 54C18 40 8 34 6 18c11 4 19 14 24 36z"/><path d="M30 54c4-18 14-30 25-35-2 15-10 23-25 35z"/></g><path d="M30 54c-5-16-3-34 4-48 7 15 4 31-4 48z" fill="#4c9a4c"/><path d="M16 56h28l-4 22H20z" fill="#c8693f"/><rect x="13" y="51" width="34" height="8" rx="2" fill="#de8452"/></svg>
+    <svg class="pet" viewBox="0 0 120 76"><ellipse cx="60" cy="70" rx="52" ry="5" fill="#0000004d"/><path class="cu" d="M8 54q-2-15 14-16h76q16 1 14 16q2 15-14 16H22Q6 69 8 54z"/><path d="M14 54q0-11 11-11h70q11 0 11 11t-11 11H25q-11 0-11-11z" fill="none" stroke="#00000040" stroke-width="1.2" stroke-dasharray="3 2.5"/><path d="M18 44q42-7 84 0" stroke="#ffffff38" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="104" cy="54" r="2" fill="#00000030"/><circle cx="16" cy="54" r="2" fill="#00000030"/><g class="br"><path class="ct" d="M92 46q14 2 10-10" fill="none" stroke-width="5.5" stroke-linecap="round"/><ellipse class="cf" cx="66" cy="39" rx="31" ry="15"/><path class="cf" d="M24 34l-2-13 11 7zM40 27l8-9 1 13z"/><circle class="cf" cx="36" cy="38" r="12.5"/><path class="ct" d="M40 52q30 5 56-5" fill="none" stroke-width="6.5" stroke-linecap="round"/><path class="ey" d="M28.5 39q2.5 2 5 0M38 39q2.5 2 5 0" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><g class="zz" font-weight="800" font-family="Baloo 2,sans-serif"><text x="48" y="19" font-size="12">z</text><text x="58" y="10" font-size="8">z</text></g></svg>
+  </div>
+  <div class="x sc-dawn">
+    <div class="pane"><div class="far roofs"></div><div class="rain"></div><div class="rain r2"></div><div class="drops"></div></div>
+    <div class="sill"></div>
+    <svg class="plant" viewBox="0 0 60 80" style="position:absolute"><g fill="#5fae5a"><path d="M30 54C18 40 8 34 6 18c11 4 19 14 24 36z"/><path d="M30 54c4-18 14-30 25-35-2 15-10 23-25 35z"/></g><path d="M30 54c-5-16-3-34 4-48 7 15 4 31-4 48z" fill="#4c9a4c"/><path d="M16 56h28l-4 22H20z" fill="#c8693f"/><rect x="13" y="51" width="34" height="8" rx="2" fill="#de8452"/></svg>
+    <svg class="pet" viewBox="0 0 120 76"><ellipse cx="60" cy="70" rx="52" ry="5" fill="#0000004d"/><path class="cu" d="M8 54q-2-15 14-16h76q16 1 14 16q2 15-14 16H22Q6 69 8 54z"/><path d="M14 54q0-11 11-11h70q11 0 11 11t-11 11H25q-11 0-11-11z" fill="none" stroke="#00000040" stroke-width="1.2" stroke-dasharray="3 2.5"/><path d="M18 44q42-7 84 0" stroke="#ffffff38" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="104" cy="54" r="2" fill="#00000030"/><circle cx="16" cy="54" r="2" fill="#00000030"/><g class="br"><path class="ct" d="M92 46q14 2 10-10" fill="none" stroke-width="5.5" stroke-linecap="round"/><ellipse class="cf" cx="66" cy="39" rx="31" ry="15"/><path class="cf" d="M24 34l-2-13 11 7zM40 27l8-9 1 13z"/><circle class="cf" cx="36" cy="38" r="12.5"/><path class="ct" d="M40 52q30 5 56-5" fill="none" stroke-width="6.5" stroke-linecap="round"/><path class="ey" d="M28.5 39q2.5 2 5 0M38 39q2.5 2 5 0" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><g class="zz" font-weight="800" font-family="Baloo 2,sans-serif"><text x="48" y="19" font-size="12">z</text><text x="58" y="10" font-size="8">z</text></g></svg>
+  </div>
+  <div class="x sc-spring">
+    <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+    <div class="hills"></div><div class="fence"></div><div class="lawn"></div>
+    <svg class="flowers" viewBox="0 0 70 56"><g stroke="#3d8a3a" stroke-width="2.5"><path d="M14 56V26M34 56V16M54 56V30"/></g><path d="M34 44q-10-4-12-12 9 1 12 12zM14 46q8-6 14-4-6 6-14 4z" fill="#4fa64a"/><g fill="#ff7fae"><circle cx="14" cy="20" r="5"/><circle cx="8" cy="26" r="5"/><circle cx="20" cy="26" r="5"/><circle cx="14" cy="31" r="4"/></g><circle cx="14" cy="25" r="3.2" fill="#ffd23f"/><g fill="#fff"><circle cx="34" cy="9" r="5"/><circle cx="28" cy="15" r="5"/><circle cx="40" cy="15" r="5"/><circle cx="34" cy="21" r="5"/></g><circle cx="34" cy="15" r="3.4" fill="#ffc53d"/><g fill="#b48cf0"><circle cx="54" cy="24" r="4.5"/><circle cx="49" cy="30" r="4.5"/><circle cx="59" cy="30" r="4.5"/></g><circle cx="54" cy="29" r="2.8" fill="#ffe27a"/></svg>
+    <svg class="pet" viewBox="0 0 120 76"><ellipse cx="60" cy="70" rx="52" ry="5" fill="#0000004d"/><path class="cu" d="M8 54q-2-15 14-16h76q16 1 14 16q2 15-14 16H22Q6 69 8 54z"/><path d="M14 54q0-11 11-11h70q11 0 11 11t-11 11H25q-11 0-11-11z" fill="none" stroke="#00000040" stroke-width="1.2" stroke-dasharray="3 2.5"/><path d="M18 44q42-7 84 0" stroke="#ffffff38" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="104" cy="54" r="2" fill="#00000030"/><circle cx="16" cy="54" r="2" fill="#00000030"/><g class="br"><path class="ct" d="M92 46q14 2 10-10" fill="none" stroke-width="5.5" stroke-linecap="round"/><ellipse class="cf" cx="66" cy="39" rx="31" ry="15"/><path class="cf" d="M24 34l-2-13 11 7zM40 27l8-9 1 13z"/><circle class="cf" cx="36" cy="38" r="12.5"/><path class="ct" d="M40 52q30 5 56-5" fill="none" stroke-width="6.5" stroke-linecap="round"/><path class="ey" d="M28.5 39q2.5 2 5 0M38 39q2.5 2 5 0" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><g class="zz" font-weight="800" font-family="Baloo 2,sans-serif"><text x="48" y="19" font-size="12">z</text><text x="58" y="10" font-size="8">z</text></g></svg>
+  </div>
+  <div class="x sc-winter">
+    <div class="pane"><div class="stars"></div><div class="moon"></div><div class="far snowroofs"></div><div class="snow"></div><div class="snow s2"></div></div>
+    <div class="sill"></div>
+    <svg class="mug" viewBox="0 0 40 40"><path d="M8 16h20v14a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z" fill="#f2efe8"/><path d="M28 20h3a4 4 0 0 1 0 8h-3" stroke="#f2efe8" stroke-width="3" fill="none"/><path d="M8 22h20" stroke="#e07b8f" stroke-width="3"/><path class="steam" d="M14 4q-3 4 0 8M21 3q-3 4 0 8" stroke="#ffffffaa" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+    <svg class="pet" viewBox="0 0 120 76"><ellipse cx="60" cy="70" rx="52" ry="5" fill="#0000004d"/><path class="cu" d="M8 54q-2-15 14-16h76q16 1 14 16q2 15-14 16H22Q6 69 8 54z"/><path d="M14 54q0-11 11-11h70q11 0 11 11t-11 11H25q-11 0-11-11z" fill="none" stroke="#00000040" stroke-width="1.2" stroke-dasharray="3 2.5"/><path d="M18 44q42-7 84 0" stroke="#ffffff38" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="104" cy="54" r="2" fill="#00000030"/><circle cx="16" cy="54" r="2" fill="#00000030"/><g class="br"><path class="ct" d="M92 46q14 2 10-10" fill="none" stroke-width="5.5" stroke-linecap="round"/><ellipse class="cf" cx="66" cy="39" rx="31" ry="15"/><path class="cf" d="M24 34l-2-13 11 7zM40 27l8-9 1 13z"/><circle class="cf" cx="36" cy="38" r="12.5"/><path class="ct" d="M40 52q30 5 56-5" fill="none" stroke-width="6.5" stroke-linecap="round"/><path class="ey" d="M28.5 39q2.5 2 5 0M38 39q2.5 2 5 0" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><g class="zz" font-weight="800" font-family="Baloo 2,sans-serif"><text x="48" y="19" font-size="12">z</text><text x="58" y="10" font-size="8">z</text></g></svg>
+  </div>
+  <div class="x sc-aurora">
+    <div class="stars"></div><div class="stars b2"></div><div class="moon"></div>
+    <svg class="lights" viewBox="0 0 1000 60" preserveAspectRatio="xMidYMin slice"><path d="M0 12Q100 50 200 12T400 12T600 12T800 12T1000 12" fill="none" stroke="#0a0b1e" stroke-width="1.5"/><circle cx="20" cy="23.7" r="3.2" fill="#ffd25c"/><circle cx="60" cy="36.7" r="3.2" fill="#ff8fb0"/><circle cx="100" cy="41.0" r="3.2" fill="#8fe0ff"/><circle cx="140" cy="36.7" r="3.2" fill="#b7ff9a"/><circle cx="180" cy="23.7" r="3.2" fill="#ffb35c"/><circle cx="220" cy="23.7" r="3.2" fill="#ffd25c"/><circle cx="260" cy="36.7" r="3.2" fill="#ff8fb0"/><circle cx="300" cy="41.0" r="3.2" fill="#8fe0ff"/><circle cx="340" cy="36.7" r="3.2" fill="#b7ff9a"/><circle cx="380" cy="23.7" r="3.2" fill="#ffb35c"/><circle cx="420" cy="23.7" r="3.2" fill="#ffd25c"/><circle cx="460" cy="36.7" r="3.2" fill="#ff8fb0"/><circle cx="500" cy="41.0" r="3.2" fill="#8fe0ff"/><circle cx="540" cy="36.7" r="3.2" fill="#b7ff9a"/><circle cx="580" cy="23.7" r="3.2" fill="#ffb35c"/><circle cx="620" cy="23.7" r="3.2" fill="#ffd25c"/><circle cx="660" cy="36.7" r="3.2" fill="#ff8fb0"/><circle cx="700" cy="41.0" r="3.2" fill="#8fe0ff"/><circle cx="740" cy="36.7" r="3.2" fill="#b7ff9a"/><circle cx="780" cy="23.7" r="3.2" fill="#ffb35c"/><circle cx="820" cy="23.7" r="3.2" fill="#ffd25c"/><circle cx="860" cy="36.7" r="3.2" fill="#ff8fb0"/><circle cx="900" cy="41.0" r="3.2" fill="#8fe0ff"/><circle cx="940" cy="36.7" r="3.2" fill="#b7ff9a"/><circle cx="980" cy="23.7" r="3.2" fill="#ffb35c"/></svg>
+    <div class="city"></div><div class="chim h1"></div><div class="chim h2"></div><div class="roof"></div>
+    <svg class="pet" viewBox="0 0 120 76"><ellipse cx="60" cy="70" rx="52" ry="5" fill="#0000004d"/><path class="cu" d="M8 54q-2-15 14-16h76q16 1 14 16q2 15-14 16H22Q6 69 8 54z"/><path d="M14 54q0-11 11-11h70q11 0 11 11t-11 11H25q-11 0-11-11z" fill="none" stroke="#00000040" stroke-width="1.2" stroke-dasharray="3 2.5"/><path d="M18 44q42-7 84 0" stroke="#ffffff38" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="104" cy="54" r="2" fill="#00000030"/><circle cx="16" cy="54" r="2" fill="#00000030"/><g class="br"><path class="ct" d="M92 46q14 2 10-10" fill="none" stroke-width="5.5" stroke-linecap="round"/><ellipse class="cf" cx="66" cy="39" rx="31" ry="15"/><path class="cf" d="M24 34l-2-13 11 7zM40 27l8-9 1 13z"/><circle class="cf" cx="36" cy="38" r="12.5"/><path class="ct" d="M40 52q30 5 56-5" fill="none" stroke-width="6.5" stroke-linecap="round"/><path class="ey" d="M28.5 39q2.5 2 5 0M38 39q2.5 2 5 0" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><g class="zz" font-weight="800" font-family="Baloo 2,sans-serif"><text x="48" y="19" font-size="12">z</text><text x="58" y="10" font-size="8">z</text></g></svg>
+  </div>
 </div>
 <main>
   <header>
     <div class="brand">
       <svg viewBox="0 0 40 40" aria-hidden="true">
-        <ellipse cx="20" cy="24" rx="14" ry="14" fill="#7a5bd6"/>
-        <path d="M8 14l4 6M32 14l-4 6" stroke="#7a5bd6" stroke-width="5" stroke-linecap="round"/>
-        <ellipse cx="20" cy="29" rx="8" ry="8" fill="#b9a6ff"/>
-        <circle cx="14" cy="21" r="5.5" fill="#fff"/><circle cx="26" cy="21" r="5.5" fill="#fff"/>
-        <g class="owl-eye"><circle cx="14" cy="21" r="2.6" fill="#1a1b40"/></g><g class="owl-eye"><circle cx="26" cy="21" r="2.6" fill="#1a1b40"/></g>
-        <path d="M18 25l2 3 2-3z" fill="#ffc93c"/>
-        <rect x="12" y="35" width="6" height="5" rx="1.5" fill="#ff7a7a"/><rect x="19" y="35" width="6" height="5" rx="1.5" fill="#7ad7ff"/><rect x="26" y="35" width="5" height="5" rx="1.5" fill="#ffd36b"/>
+        <path class="ear" d="M6.5 19 7.5 4.5 18 12z" fill="#f29b4b"/><path d="M33.5 19 32.5 4.5 22 12z" fill="#f29b4b"/>
+        <path d="M9.3 14.5 9.8 8.6 14.6 12z" fill="#ffb3c4"/><path d="M30.7 14.5 30.2 8.6 25.4 12z" fill="#ffb3c4"/>
+        <ellipse cx="20" cy="22.5" rx="15.5" ry="13" fill="#f29b4b"/>
+        <path d="M20 10.2v3.6M16 10.8l1 3.2M24 10.8l-1 3.2" stroke="#c8692a" stroke-width="1.7" stroke-linecap="round"/>
+        <ellipse cx="20" cy="28" rx="8.5" ry="6" fill="#ffe6cc"/>
+        <ellipse cx="10.5" cy="26" rx="2.6" ry="1.6" fill="#ff8fa8" opacity=".55"/><ellipse cx="29.5" cy="26" rx="2.6" ry="1.6" fill="#ff8fa8" opacity=".55"/>
+        <g class="blink"><ellipse cx="13.8" cy="21" rx="2.5" ry="3.1" fill="#2a1a12"/><circle cx="14.6" cy="19.9" r=".9" fill="#fff"/></g>
+        <g class="blink"><ellipse cx="26.2" cy="21" rx="2.5" ry="3.1" fill="#2a1a12"/><circle cx="27" cy="19.9" r=".9" fill="#fff"/></g>
+        <path d="M18.5 25h3l-1.5 1.7z" fill="#ff6f8f"/>
+        <path d="M20 26.7q-1.5 1.7-3.2.6M20 26.7q1.5 1.7 3.2.6" stroke="#2a1a12" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+        <path d="M2.5 24.5l6 1M3 28.5l6-1.2M37.5 24.5l-6 1M37 28.5l-6-1.2" stroke="#fff2e0" stroke-width=".9" stroke-linecap="round"/>
+        <path d="M9 34q11 6 22 0l-1.5 4.5q-9.5 3-19 0z" fill="#3fa79a"/><circle cx="20" cy="37.2" r="1.6" fill="#ffd25c"/>
       </svg>
-      <h1>Block Bloom<small data-t="sub">Night village</small></h1>
+      <h1>Purrfect Fit<small data-t="sub">Cat café</small></h1>
     </div>
     <div class="hdr"><button id="reset" aria-label="New game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M3.5 3.5v5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><small data-t="new">New game</small></button><div id="best" data-tt="best"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 4l4.5 8L21 8l-2 11H5z" fill="#ffc93c" stroke="#b88a12" stroke-width="1.2" stroke-linejoin="round"/></svg><span id="bestv">0</span></div></div>
   </header>
@@ -240,7 +365,7 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(28px,env(
     <button role="tab" data-m="giant"><span data-t="m12">Giant</span><small>12×12</small></button>
   </nav>
   <div class="scorebox"><span data-t="pts">Score</span><div id="score" aria-live="polite">0</div>
-    <div id="streak" aria-live="polite"><small data-t="streak">Streak</small><b><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#ff9ed2"><circle cx="12" cy="6" r="4"/><circle cx="18" cy="11" r="4"/><circle cx="15.5" cy="18" r="4"/><circle cx="8.5" cy="18" r="4"/><circle cx="6" cy="11" r="4"/></g><circle cx="12" cy="13" r="3.2" fill="#ffd36b"/></svg><span id="streakv">×1</span></b><span class="d"><i></i><i></i><i></i></span></div></div>
+    <div id="streak" aria-live="polite"><small data-t="streak">Streak</small><b><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#ffb3c4"><ellipse cx="6" cy="10" rx="2.4" ry="3"/><ellipse cx="10" cy="5.6" rx="2.4" ry="3"/><ellipse cx="14.6" cy="5.6" rx="2.4" ry="3"/><ellipse cx="18.6" cy="10" rx="2.4" ry="3"/><path d="M12.3 11c3.4 0 6.2 4.2 5.2 7.2-.7 2-2.8 1.6-5.2 1.6s-4.5.4-5.2-1.6c-1-3 1.8-7.2 5.2-7.2z"/></g></svg><span id="streakv">×1</span></b><span class="d"><i></i><i></i><i></i></span></div></div>
   <div class="frame" id="frame">
     <div id="board">
       <div id="fx"></div>
@@ -248,12 +373,15 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(28px,env(
       <div id="over" role="dialog" >
         <div class="card">
           <svg viewBox="0 0 40 40" aria-hidden="true">
-            <ellipse cx="20" cy="24" rx="14" ry="14" fill="#7a5bd6"/>
-            <path d="M8 14l4 6M32 14l-4 6" stroke="#7a5bd6" stroke-width="5" stroke-linecap="round"/>
-            <ellipse cx="20" cy="29" rx="8" ry="8" fill="#b9a6ff"/>
-            <circle cx="14" cy="21" r="5.5" fill="#fff"/><circle cx="26" cy="21" r="5.5" fill="#fff"/>
-            <path d="M10.5 21.5q3.5-3 7 0M22.5 21.5q3.5-3 7 0" stroke="#1a1b40" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-            <path d="M18 25l2 3 2-3z" fill="#ffc93c"/>
+            <path d="M6.5 19 7.5 5 18 12z" fill="#9aa3b5"/><path d="M33.5 19 32.5 5 22 12z" fill="#9aa3b5"/>
+            <path d="M9.3 14.5 9.8 9 14.6 12z" fill="#ffb3c4"/><path d="M30.7 14.5 30.2 9 25.4 12z" fill="#ffb3c4"/>
+            <ellipse cx="20" cy="23" rx="15.5" ry="13" fill="#9aa3b5"/>
+            <ellipse cx="20" cy="28.5" rx="8.5" ry="6" fill="#e6e9f0"/>
+            <ellipse cx="10.5" cy="26" rx="2.6" ry="1.6" fill="#ff8fa8" opacity=".5"/><ellipse cx="29.5" cy="26" rx="2.6" ry="1.6" fill="#ff8fa8" opacity=".5"/>
+            <path d="M10.6 21.5q3 2.6 6 0M23.4 21.5q3 2.6 6 0" stroke="#262838" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <path d="M18.5 25.3h3l-1.5 1.7z" fill="#ff6f8f"/>
+            <path d="M18 28.2q2 1.2 4 0" stroke="#262838" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+            <path d="M31 2h5l-5 5h5" stroke="#ffe7a3" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <b data-t="over">No more room!</b>
           <p data-t="res">Score</p>
@@ -266,7 +394,7 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(28px,env(
     </div>
   </div>
   <div id="tray"></div>
-  <div class="row"><span><span data-t="hint">Fill a row or column to clear it.</span> <small class="ver">v23</small></span><span class="btns"><button id="flw" aria-label="Progress"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#ff9ed2"><circle cx="12" cy="6" r="4"/><circle cx="18" cy="11" r="4"/><circle cx="15.5" cy="18" r="4"/><circle cx="8.5" cy="18" r="4"/><circle cx="6" cy="11" r="4"/></g><circle cx="12" cy="13" r="3.2" fill="#ffd36b"/></svg><span id="flwv">0</span><i id="flwd"></i></button><button id="snd" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="no" d="M16 9l6 6M22 9l-6 6" stroke="#ff7a7a" stroke-width="2.4" stroke-linecap="round"/></svg></button></span></div>
+  <div class="row"><span><span data-t="hint">Fill a row or column to clear it.</span> <small class="ver">v24</small></span><span class="btns"><button id="flw" aria-label="Kittens and goals"><span class="fi" id="flwi"></span><span id="flwv">0</span><i id="flwd"></i></button><button id="snd" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="no" d="M16 9l6 6M22 9l-6 6" stroke="#ff7a7a" stroke-width="2.4" stroke-linecap="round"/></svg></button></span></div>
 </main>
 <div id="ghost"></div>
 <div id="petals" aria-hidden="true"></div>
@@ -274,6 +402,7 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(28px,env(
   <div class="card">
     <h2>Today</h2><div class="meta" id="pday"></div>
     <div id="pgoals"></div>
+    <h3>Kitten album</h3><div class="meta" id="palbn"></div><div class="album" id="palbum"></div>
     <h3>Stats</h3><div class="stats" id="pstats"></div>
     <button class="close" id="pclose">Close</button>
   </div>
@@ -284,16 +413,16 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(28px,env(
 const MODES={classic:8,big:10,giant:12};
 const isMode=m=>typeof m==='string'&&Object.prototype.hasOwnProperty.call(MODES,m);
 const T={
- en:{sub:'Night village',pts:'Score',over:'No more room!',res:'Score',rec:'New record!',bestl:'Best',again:'Play again',hint:'Fill a row or column to clear it.',new:'New game',best:'Best score',m8:'Classic',m10:'Big',m12:'Giant',newscene:'New scene',streak:'Streak',perfect:'Board clear!',piece:'Piece',board:'Board',lang:'LV'}};
+ en:{sub:'Cat café',pts:'Score',over:'No more room!',res:'Score',rec:'New record!',bestl:'Best',again:'Play again',hint:'Fill a row or column to clear it.',new:'New game',best:'Best score',m8:'Classic',m10:'Big',m12:'Giant',newscene:'New scene',streak:'Streak',perfect:'Board clear!',piece:'Piece',board:'Board',lang:'LV'}};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const lang='en';
 let N=8,G=3,mode='classic',streak=0,miss=0;const games={};
 const SCENES=[
- {id:'night',k:['#ff7a7a','#ffd36b','#7ad7ff','#9b8cff','#7dea9b','#ff9ed2','#ffa95e'],en:'Night village'},
- {id:'dawn',k:['#ff5e6c','#ff8a3d','#ffb347','#ffd166','#ff7a59','#e8556d','#ffa07a'],en:'Sunrise'},
- {id:'spring',k:['#5fd068','#9be15d','#2ec4a6','#c6f36b','#7ee8a2','#3fb86b','#b8e994'],en:'Spring meadow'},
- {id:'winter',k:['#e3f2ff','#a8d8ff','#6cb4ff','#3d8bfd','#b9c6ff','#8ee6f0','#5f7dff'],en:'Winter night'},
- {id:'aurora',k:['#c04dff','#ff4fd8','#7b5cff','#00e5c3','#a66bff','#ff7ae0','#5ef0ff'],en:'Northern lights'}];
+ {id:'night',k:['#ee8a6a','#f4c35a','#86cdb6','#c6a2ea','#f29fbb','#8eb8ec','#d2ab80'],en:'Cat café'},
+ {id:'dawn',k:['#e8707e','#f0ad55','#6fb4e6','#8fd0a6','#b99ae2','#f3e4bc','#5a82d2'],en:'Rainy window'},
+ {id:'spring',k:['#ff9259','#ffd83d','#6cd263','#45c2ea','#f472b0','#a788f4','#ea4e4c'],en:'Sunny garden'},
+ {id:'winter',k:['#f2f6ff','#a3cdf6','#5a8de4','#e07a8e','#7fd6ca','#c3b1fb','#3c5cc0'],en:'Snowy window'},
+ {id:'aurora',k:['#ffd45a','#ff76a0','#7c98ff','#4ee0bd','#c588ff','#ff9a50','#a2ecff'],en:'Rooftop night'}];
 let COLORS=SCENES[0].k,sceneI=0;
 const SHAPES=[
  [[0,0]],
@@ -313,6 +442,34 @@ const SHAPES=[
 const $=id=>document.getElementById(id);
 const boardEl=$('board'),trayEl=$('tray'),ghost=$('ghost'),fx=$('fx');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+// ---------- kittens ----------
+// name, fur, second colour, pattern, rarity weight
+const BREEDS=[
+ ['Ginger','#f29b4b','#ffd2a1','tabby',3],['Grey','#9aa3b5','#d7dce6','plain',3],['Midnight','#2c2a3a','#5a566e','plain',3],
+ ['Snowball','#f7f4ef','#ffd6e0','plain',3],['Tabby','#a8835b','#5e4630','tabby',3],['Tuxedo','#2a2a33','#ffffff','tux',2],
+ ['Calico','#ffffff','#f29b4b','calico',2],['Siamese','#f3e3cc','#5b4335','mask',2],['Lilac','#c9b6d9','#ece2f4','plain',2],
+ ['Bengal','#e0a85c','#6b4a22','spots',1],['Sphynx','#f2c4b8','#e8a598','plain',1],['Golden Maine','#d9a441','#fff1cf','tabby',1]];
+const KITTEN_CHANCE=.35; // chance that a new set of pieces brings a sleeping kitten
+function catSVG(b,awake){
+  const [ ,fur,two,pat]=BREEDS[b]||BREEDS[0];
+  const eyes=awake?'<circle cx="8.6" cy="12.6" r="1.4" fill="#1d1a2b"/><circle cx="15.4" cy="12.6" r="1.4" fill="#1d1a2b"/>':
+    '<path d="M7.2 12.8q1.4 1.2 2.8 0M14 12.8q1.4 1.2 2.8 0" stroke="#1d1a2b" stroke-width="1.1" fill="none" stroke-linecap="round"/>';
+  const extra=pat==='tabby'?`<path d="M12 6.6v2.4M9.6 7.2l.6 2M14.4 7.2l-.6 2" stroke="${two}" stroke-width="1.1" stroke-linecap="round"/>`:
+    pat==='tux'?`<path d="M8.6 15.6q3.4 4 6.8 0q-.4 3.4-3.4 3.6q-3-.2-3.4-3.6z" fill="${two}"/>`:
+    pat==='calico'?`<path d="M5 9.5q1.5-3.5 5-3.3l-.5 4q-2.5-.5-4.5-.7z" fill="${two}"/><path d="M15 7q2.6.6 3.6 3l-3 .6z" fill="#3a3340"/>`:
+    pat==='mask'?`<ellipse cx="12" cy="15.4" rx="3.6" ry="2.8" fill="${two}" opacity=".85"/>`:
+    pat==='spots'?`<g fill="${two}"><circle cx="8" cy="9" r=".9"/><circle cx="16.2" cy="9.4" r=".9"/><circle cx="12" cy="7.6" r=".8"/><circle cx="6.8" cy="15" r=".8"/><circle cx="17.2" cy="15.2" r=".8"/></g>`:'';
+  const earIn=pat==='mask'?two:'#ffb3c4';
+  return `<svg class="cat" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 11.5 4.8 3.4l5 3.6M19.8 11.5l-.6-8.1-5 3.6" fill="${pat==='mask'?two:fur}"/><path d="M5.6 9 6 5.4l2.4 1.8M18.4 9 18 5.4l-2.4 1.8" fill="${earIn}"/><ellipse cx="12" cy="13" rx="8.2" ry="7" fill="${fur}" stroke="#0000004d" stroke-width=".7"/>${extra}<ellipse cx="7" cy="15.2" rx="1.4" ry=".9" fill="#ff8fa8" opacity=".55"/><ellipse cx="17" cy="15.2" rx="1.4" ry=".9" fill="#ff8fa8" opacity=".55"/>${eyes}<path d="M11.2 15.2h1.6l-.8.9z" fill="#ff8fa8"/><path d="M12 16.1q-1 1-2 .4M12 16.1q1 1 2 .4" stroke="#1d1a2b" stroke-width=".7" fill="none" stroke-linecap="round"/></svg>`;
+}
+function rndBreed(){const tot=BREEDS.reduce((a,x)=>a+x[4],0);let v=Math.random()*tot;for(let i=0;i<BREEDS.length;i++){v-=BREEDS[i][4];if(v<0)return i}return 0}
+function addKitten(ps){
+  if(Math.random()>=KITTEN_CHANCE)return ps;
+  const idx=ps.map((p,i)=>p?i:-1).filter(i=>i>=0);if(!idx.length)return ps;
+  const p=ps[rnd(idx)];p.c=Math.floor(Math.random()*p.s.length);p.b=rndBreed();
+  return ps;
+}
+let kits=[]; // kitten breed per board cell, or null
 let grid,pieces,score,best=0,drag=null,preview=[],shown=0,raf=0;
 // scoring changed (Block Blast style): wipe records made with the old points, once
 if(store.get('bb-score-ver')!=='2'){
@@ -405,11 +562,11 @@ function chain(g){
 function perfectChain(g){
   let n=0;
   const dfs=(h,set)=>{
-    if(set.length===3||n++>120)return null;
+    if(set.length===3||n++>400)return null;
     const opts=[];
     for(const s of SHAPES)for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(simFits(h,s,r,c)){const l=linesIf(h,s,r,c);if(l)opts.push({s,r,c,l})}
     opts.sort((a,b)=>b.l-a.l||Math.random()-.5);
-    for(const o of opts.slice(0,14)){
+    for(const o of opts.slice(0,20)){
       const t=simPlace(h,o.s,o.r,o.c);
       if(t.empty)return set.concat([o.s]);
       const got=dfs(t.h,set.concat([o.s]));if(got)return got;
@@ -421,8 +578,16 @@ function perfectChain(g){
   while(got.length<3)got.push(rnd(SMALL));
   return got;
 }
+// empty board: 3 straight pieces whose lengths add up to the board width, so one row
+// (or column) of them clears the board again straight away
+function lineSet(){
+  const parts=[];for(let a=5;a>=1;a--)for(let b=a;b>=1;b--){const c=N-a-b;if(c>=1&&c<=b)parts.push([a,b,c])}
+  const pick=rnd(parts),vert=Math.random()<.5;
+  return pick.map(len=>Array.from({length:len},(_,i)=>vert?[i,0]:[0,i]));
+}
 function deal(){
   const g=Uint8Array.from(grid,v=>v?1:0),filled=g.reduce((a,v)=>a+v,0),f=filled/(N*N);
+  if(!filled&&Math.random()<.6)return addKitten(lineSet().map(s=>({s,k:rnd(COLORS)})));
   // candidate sets: random ones, small-piece ones, and ones built from pieces that clear a line right now
   const clearers=SHAPES.filter(s=>{for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(simFits(g,s,r,c)&&linesIf(g,s,r,c))return true;return false});
   const cands=[];
@@ -452,25 +617,31 @@ function deal(){
     scored.sort((a,b)=>b.v-a.v);
     const sure=scored.filter(x=>x.st.ok);if(sure.length)scored.splice(0,scored.length,...sure);
     const perfect=scored.filter(x=>x.st.perfect),saves=scored.filter(x=>x.st.lines>0);
-    if(perfect.length&&Math.random()<.75)pick=perfect[0].set;           // offer a full board clear
+    if(perfect.length)pick=perfect[0].set;                              // a full board clear is possible: always offer it
     else if(f>.45&&saves.length)pick=rnd(saves.slice(0,4)).set;          // crowded: always a way to clear
     else if(Math.random()<.65)pick=rnd(scored.slice(0,5)).set;           // usually a good set
     else pick=rnd(scored).set;                                           // sometimes any placeable set
   }
-  return pick.sort(()=>Math.random()-.5).map(s=>({s,k:rnd(COLORS)}));
+  return addKitten(pick.sort(()=>Math.random()-.5).map(s=>({s,k:rnd(COLORS)})));
 }
 function fits(s,r,c){return s.every(([y,x])=>{const R=r+y,C=c+x;return R>=0&&C>=0&&R<N&&C<N&&!grid[R*N+C]})}
 function canPlaceAnywhere(s){for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(fits(s,r,c))return true;return false}
 function drawBoard(){
-  grid.forEach((k,i)=>{const d=cells[i];d.className=k?'c b':'c';d.style.setProperty('--k',k||'')});
+  grid.forEach((k,i)=>{const d=cells[i],kt=k&&kits[i]!=null;d.className=k?(kt?'c b kt':'c b'):'c';d.style.setProperty('--k',k||'');
+    const want=kt?String(kits[i]):'';if(d.dataset.kt!==want){d.dataset.kt=want;d.innerHTML=kt?catSVG(kits[i]):''}});
+}
+// html for the little blocks of a piece (tray and drag ghost), with its kitten if it has one
+function pieceHTML(p){
+  const [h,w]=size(p.s),pos=new Map(p.s.map((q,n)=>[q[0]*w+q[1],n]));let html='';
+  for(let j=0;j<h*w;j++){const n=pos.get(j);html+=n===undefined?'<i></i>':`<i class="b${p.c===n?' kt':''}" style="--k:${p.k}">${p.c===n?catSVG(p.b):''}</i>`}
+  return html;
 }
 function drawTray(anim){
   trayEl.innerHTML=pieces.map((p,i)=>{
     if(!p)return `<div class="slot"></div>`;
-    const [h,w]=size(p.s),on=new Set(p.s.map(q=>q[0]*w+q[1]));
+    const [h,w]=size(p.s);
     const fit=canPlaceAnywhere(p.s);
-    let html='';
-    for(let j=0;j<h*w;j++)html+=on.has(j)?`<i class="b" style="--k:${p.k}"></i>`:'<i></i>';
+    const html=pieceHTML(p);
     return `<div class="slot${fit?'':' off'}${anim?' in':''}"${drag&&drag.i===i?' style="visibility:hidden"':''} data-i="${i}" tabindex="0" aria-label="${T[lang].piece} ${i+1}"><div class="p" style="--s:${Math.min(22,96/Math.max(h,w))}px;grid-template-columns:repeat(${w},var(--s))">${html}</div></div>`;
   }).join('');
 }
@@ -488,7 +659,7 @@ function setScore(v){score=v;const s=$('score');showScore();s.classList.remove('
 let startBest=best;
 // ---------- saved games: every board size keeps its game between visits ----------
 function saveGames(){
-  if(grid)games[mode]={grid,pieces,score,startBest,streak,miss,pzm};
+  if(grid)games[mode]={grid,kits,pieces,score,startBest,streak,miss,pzm};
   try{store.set('bb-games',JSON.stringify(games))}catch(e){}
 }
 function loadGames(){
@@ -499,8 +670,11 @@ function loadGames(){
     const g=o&&o[m],n=MODES[m];
     if(!g||!Array.isArray(g.grid)||g.grid.length!==n*n||!g.grid.every(okColor))continue;
     if(!Array.isArray(g.pieces)||g.pieces.length!==3||!g.pieces.every(p=>p===null||(p&&okShape(p.s)&&okColor(p.k))))continue;
+    const okB=b=>Number.isInteger(b)&&b>=0&&b<BREEDS.length;
+    g.pieces.forEach(p=>{if(p&&!(okB(p.b)&&Number.isInteger(p.c)&&p.c>=0&&p.c<p.s.length)){delete p.b;delete p.c}});
+    const kits=Array.isArray(g.kits)&&g.kits.length===n*n?g.kits.map((b,i)=>okB(b)&&g.grid[i]?b:null):Array(n*n).fill(null);
     const num=v=>Number.isFinite(+v)&&+v>=0?Math.floor(+v):0;
-    games[m]={grid:g.grid,pieces:g.pieces,score:num(g.score),startBest:num(g.startBest),streak:num(g.streak),miss:Math.min(2,num(g.miss)),pzm:Math.min(3,num(g.pzm))};
+    games[m]={grid:g.grid,kits,pieces:g.pieces,score:num(g.score),startBest:num(g.startBest),streak:num(g.streak),miss:Math.min(2,num(g.miss)),pzm:Math.min(3,num(g.pzm))};
   }
 }
 addEventListener('pagehide',saveGames);
@@ -542,7 +716,7 @@ function makePuzzle(){
   }
   return null;
 }
-// ---------- progress: flowers, daily goals, village, stats (kept on this device) ----------
+// ---------- progress: kitten album, daily goals, stats (kept on this device) ----------
 const GOALS=[
  {id:'l10',t:'Clear 10 lines',n:10,f:e=>e.lines},
  {id:'l25',t:'Clear 25 lines',n:25,f:e=>e.lines},
@@ -555,16 +729,17 @@ const GOALS=[
  {id:'p40',t:'Place 40 pieces',n:40,f:()=>1},
  {id:'sc',t:'Score 3,000 in one game',n:3000,max:1,f:e=>e.score},
  {id:'bg',t:'Clear 5 lines on Big',n:5,f:e=>e.mode==='big'?e.lines:0},
- {id:'gi',t:'Clear 5 lines on Giant',n:5,f:e=>e.mode==='giant'?e.lines:0}];
-const GOAL_REWARD=20,ALL_GOALS_BONUS=20;
+ {id:'gi',t:'Clear 5 lines on Giant',n:5,f:e=>e.mode==='giant'?e.lines:0},
+ {id:'k2',t:'Wake up 2 kittens',n:2,f:e=>e.kittens||0},
+ {id:'k4',t:'Wake up 4 kittens',n:4,f:e=>e.kittens||0}];
 const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>dstr(new Date());
 const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d)};
-let prog={flowers:0,dayStreak:0,lastPlay:'',day:{date:'',goals:[],bonus:false},stats:{games:0,lines:0,perfects:0,puzzles:0,bestStreak:0,bestMove:0,pieces:0}};
+let prog={cats:BREEDS.map(()=>0),dayStreak:0,lastPlay:'',day:{date:'',goals:[],bonus:false},stats:{games:0,lines:0,perfects:0,puzzles:0,bestStreak:0,bestMove:0,pieces:0}};
 (function loadProg(){
   try{const o=JSON.parse(store.get('bb-prog')||'null');if(!o||typeof o!=='object')return;
     const n=v=>Number.isFinite(+v)&&+v>=0?Math.floor(+v):0;
-    prog.flowers=n(o.flowers);prog.dayStreak=n(o.dayStreak);
+    if(Array.isArray(o.cats))prog.cats=BREEDS.map((_,i)=>n(o.cats[i]));prog.dayStreak=n(o.dayStreak);
     prog.lastPlay=typeof o.lastPlay==='string'?o.lastPlay.slice(0,10):'';
     if(o.stats)for(const k in prog.stats)prog.stats[k]=n(o.stats[k]);
     if(o.day&&typeof o.day.date==='string'&&Array.isArray(o.day.goals))prog.day={date:o.day.date.slice(0,10),bonus:!!o.day.bonus,
@@ -577,34 +752,50 @@ function ensureDay(){
   let h=0;for(const ch of t)h=(h*31+ch.charCodeAt(0))>>>0;
   const pool=GOALS.slice(),pick=[];
   while(pick.length<3){h=(h*1103515245+12345)>>>0;const g=pool.splice(h%pool.length,1)[0];
-    if(pick.some(x=>x.id[0]===g.id[0]&&x.id!==g.id&&(g.id[0]==='l'||g.id[0]==='s')))continue;pick.push(g)}
+    if(pick.some(x=>x.id[0]===g.id[0]&&x.id!==g.id&&'lsk'.includes(g.id[0])))continue;pick.push(g)}
   prog.day={date:t,bonus:false,goals:pick.map(g=>({id:g.id,v:0,done:false}))};saveProg();
 }
-function addFlowers(n){
-  if(!n)return;prog.flowers+=n;$('flwv').textContent=prog.flowers;
-  const d=$('flwd');d.textContent='+'+n;const b=$('flw');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
-  clearTimeout(addFlowers.t);addFlowers.t=setTimeout(()=>{d.textContent=''},1600);
+const catTotal=()=>prog.cats.reduce((a,v)=>a+v,0);
+// a kitten joins the album; gifts prefer a breed you don't have yet
+function giveKitten(b,gift){
+  if(b==null){const miss=BREEDS.map((_,i)=>i).filter(i=>!prog.cats[i]);b=gift&&miss.length&&Math.random()<.6?rnd(miss):rndBreed()}
+  prog.cats[b]++;$('flwv').textContent=catTotal();
+  const d=$('flwd');d.textContent='+1';const btn=$('flw');btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');
+  clearTimeout(giveKitten.t);giveKitten.t=setTimeout(()=>{d.textContent=''},1600);
+  return b;
+}
+// cleared blocks with a sleeping kitten: the kitten wakes, hops out and joins the album
+function wakeKittens(freed){
+  const bw=boardEl.clientWidth,cs=(bw-12-G*(N-1))/N;
+  freed.forEach(([j,b],k)=>{
+    giveKitten(b);
+    if(reduced.matches)return;
+    const el=document.createElement('div');el.className='hop';el.innerHTML=catSVG(b,true);
+    el.style.cssText=`left:${6+(j%N)*(cs+G)}px;top:${6+Math.floor(j/N)*(cs+G)}px;width:${cs}px;height:${cs}px;animation-delay:${k*.12}s`;
+    boardEl.appendChild(el);setTimeout(()=>el.remove(),1400+k*120);
+  });
+  sfx.meow();saveProg();
 }
 function track(e){
   ensureDay();const st=prog.stats,t=today();
-  if(prog.lastPlay!==t){prog.dayStreak=prog.lastPlay===yesterday()?prog.dayStreak+1:1;prog.lastPlay=t;addFlowers(Math.min(prog.dayStreak,7)*5)} // daily gift: kept even if the move is undone
+  if(prog.lastPlay!==t){prog.dayStreak=prog.lastPlay===yesterday()?prog.dayStreak+1:1;prog.lastPlay=t;giveKitten(null,true)} // a kitten visits on the first move of each day
   st.pieces++;st.lines+=e.lines;if(e.perfect)st.perfects++;if(e.puzzle)st.puzzles++;
   st.bestStreak=Math.max(st.bestStreak,e.streak);st.bestMove=Math.max(st.bestMove,e.gain);
-  let got=e.lines+(e.perfect?10:0);
   for(const g of prog.day.goals){if(g.done)continue;const def=GOALS.find(x=>x.id===g.id);const v=def.f(e);
-    g.v=def.max?Math.max(g.v,v):g.v+v;if(g.v>=def.n){g.v=def.n;g.done=true;got+=GOAL_REWARD}}
-  if(!prog.day.bonus&&prog.day.goals.every(g=>g.done)){prog.day.bonus=true;got+=ALL_GOALS_BONUS}
-  addFlowers(got);saveProg();
-  return got; // everything this move earned, so undo can take it back
+    g.v=def.max?Math.max(g.v,v):g.v+v;if(g.v>=def.n){g.v=def.n;g.done=true;giveKitten(null,true)}}
+  if(!prog.day.bonus&&prog.day.goals.every(g=>g.done)){prog.day.bonus=true;giveKitten(null,true)}
+  saveProg();
 }
 const fmt=n=>n.toLocaleString('en-US');
 function renderProg(){
   ensureDay();
-  $('pday').textContent=(prog.dayStreak>1?prog.dayStreak+' days in a row · ':'')+'Each goal gives '+GOAL_REWARD+' flowers, all three '+ALL_GOALS_BONUS+' more.';
+  $('pday').textContent=(prog.dayStreak>1?prog.dayStreak+' days in a row · ':'')+'Each goal brings a new kitten, and all three bring one more.';
   $('pgoals').innerHTML=prog.day.goals.map(g=>{const d=GOALS.find(x=>x.id===g.id);const pc=Math.round(100*Math.min(g.v,d.n)/d.n);
-    return `<div class="goal${g.done?' done':''}"><span>${d.t}</span><b>${g.done?'Done':(d.n>1?fmt(Math.min(g.v,d.n))+' / '+fmt(d.n):'+'+GOAL_REWARD)}</b><div class="bar"><i style="width:${pc}%"></i></div></div>`}).join('');
+    return `<div class="goal${g.done?' done':''}"><span>${d.t}</span><b>${g.done?'Done':(d.n>1?fmt(Math.min(g.v,d.n))+' / '+fmt(d.n):'1 kitten')}</b><div class="bar"><i style="width:${pc}%"></i></div></div>`}).join('');
+  $('palbum').innerHTML=BREEDS.map(([name],i)=>prog.cats[i]?`<div class="al">${catSVG(i,true)}<span>${name}</span><b>×${prog.cats[i]}</b></div>`:`<div class="al no">${catSVG(i)}<span>?</span></div>`).join('');
+  $('palbn').textContent=prog.cats.filter(Boolean).length+' of '+BREEDS.length+' breeds';
   const st=prog.stats,bests=[8,10,12].map(n=>fmt(+store.get('bb-best-'+n)||0));
-  $('pstats').innerHTML=[['Games',st.games],['Pieces placed',st.pieces],['Lines cleared',st.lines],['Board clears',st.perfects],['Puzzles solved',st.puzzles],['Best streak','×'+st.bestStreak],['Best move',fmt(st.bestMove)],['Flowers',fmt(prog.flowers)],['Best Classic',bests[0]],['Best Big',bests[1]],['Best Giant',bests[2]],['Day streak',prog.dayStreak]]
+  $('pstats').innerHTML=[['Games',st.games],['Pieces placed',st.pieces],['Lines cleared',st.lines],['Board clears',st.perfects],['Puzzles solved',st.puzzles],['Best streak','×'+st.bestStreak],['Best move',fmt(st.bestMove)],['Kittens',fmt(catTotal())],['Best Classic',bests[0]],['Best Big',bests[1]],['Best Giant',bests[2]],['Day streak',prog.dayStreak]]
     .map(([k,v])=>`<div><b>${typeof v==='number'?fmt(v):v}</b>${k}</div>`).join('');
 }
 $('flw').addEventListener('click',()=>{renderProg();$('prog').hidden=false;$('pclose').focus({preventScroll:true})});
@@ -612,13 +803,13 @@ $('pclose').addEventListener('click',()=>{$('prog').hidden=true});
 $('prog').addEventListener('click',e=>{
   if(e.target.id==='prog')$('prog').hidden=true;
 });
-$('flwv').textContent=prog.flowers;
+$('flwv').textContent=catTotal();$('flwi').innerHTML=catSVG(0,true);
 let pzm=0; // moves left in a puzzle start
 function start(fresh){
   if(drag){clearPreview();ghost.innerHTML='';drag=null}
   const pz=fresh!==false&&Math.random()<PUZZLE_CHANCE?makePuzzle():null;
-  grid=Array(N*N).fill(null);score=0;pzm=pz?3:0;prog.stats.games++;saveProg();
-  if(pz){pz.g.forEach((v,i)=>{if(v)grid[i]=rnd(COLORS)});pieces=pz.set.sort(()=>Math.random()-.5).map(s=>({s,k:rnd(COLORS)}))}
+  grid=Array(N*N).fill(null);kits=Array(N*N).fill(null);score=0;pzm=pz?3:0;prog.stats.games++;saveProg();
+  if(pz){pz.g.forEach((v,i)=>{if(v)grid[i]=rnd(COLORS)});pieces=addKitten(pz.set.sort(()=>Math.random()-.5).map(s=>({s,k:rnd(COLORS)})))}
   else pieces=deal();
   streak=0;miss=0;showStreak();
   games[mode]={grid,pieces,score:0,startBest:best,streak,miss};
@@ -630,13 +821,13 @@ function setMode(m){
   if(!isMode(m))m='classic';
   if(m===mode&&grid)return; // tapping the open size keeps the game (and its undo)
   if(drag)return;
-  if(grid)games[mode]={grid,pieces,score,startBest,streak,miss,pzm};
+  if(grid)games[mode]={grid,kits,pieces,score,startBest,streak,miss,pzm};
   mode=m;N=MODES[m];
   document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
   best=Math.max(0,Math.floor(+store.get('bb-best-'+N)))||0;if(!Number.isFinite(best))best=0;$('bestv').textContent=best;
   fx.innerHTML='';buildBoard();
   const g=games[m];
-  if(g){grid=g.grid;pieces=g.pieces;score=g.score;startBest=g.startBest;streak=g.streak;miss=g.miss;pzm=g.pzm||0;showStreak();cancelAnimationFrame(raf);shown=score;$('score').textContent=score;$('over').classList.remove('on');drawBoard();drawTray(true);
+  if(g){grid=g.grid;kits=g.kits||Array(N*N).fill(null);pieces=g.pieces;score=g.score;startBest=g.startBest;streak=g.streak;miss=g.miss;pzm=g.pzm||0;showStreak();cancelAnimationFrame(raf);shown=score;$('score').textContent=score;$('over').classList.remove('on');drawBoard();drawTray(true);
     if(!pieces.some(p=>p&&canPlaceAnywhere(p.s)))afterTurn();}
   else start();
   store.set('bb-mode',m);saveGames();
@@ -716,9 +907,9 @@ function place(i,R,c){
   const p=pieces[i];
   if(!p||!fits(p.s,R,c)){drawTray();return}
   const inPuzzle=pzm>0;if(pzm>0)pzm--;
-  p.s.forEach(([y,x])=>grid[(R+y)*N+c+x]=p.k);
+  p.s.forEach(([y,x],n)=>{const j=(R+y)*N+c+x;grid[j]=p.k;kits[j]=p.c===n?p.b:null});
   pieces[i]=null;
-  let gain=0,perfectHit=false; // no points for placing, only for clearing
+  let gain=0,perfectHit=false,kitN=0; // no points for placing, only for clearing
   const full=new Set();let lines=0;
   for(let r=0;r<N;r++){let f=true;for(let x=0;x<N;x++)if(!grid[r*N+x])f=false;if(f){lines++;for(let x=0;x<N;x++)full.add(r*N+x)}}
   for(let x=0;x<N;x++){let f=true;for(let r=0;r<N;r++)if(!grid[r*N+x])f=false;if(f){lines++;for(let r=0;r<N;r++)full.add(r*N+x)}}
@@ -731,7 +922,9 @@ function place(i,R,c){
     gain+=lp;
     full.forEach(j=>cells[j].classList.add('clr'));
     burst(full);
-    full.forEach(j=>grid[j]=null);
+    const freed=[...full].filter(j=>kits[j]!=null).map(j=>[j,kits[j]]);
+    full.forEach(j=>{grid[j]=null;kits[j]=null});
+    kitN=freed.length;if(kitN)wakeKittens(freed);
     const perfect=grid.every(v=>!v),bonus=perfect?Math.round(360*N*N/64/10)*10:0;perfectHit=perfect;
     gain+=bonus;
     const cb=$('combo');cb.classList.toggle('big',perfect);
@@ -745,7 +938,7 @@ function place(i,R,c){
   else if(streak&&++miss>=3){streak=0;miss=0}
   showStreak(!!lines);
   setScore(score+gain);
-  track({lines,perfect:perfectHit,streak,gain,mode,puzzle:perfectHit&&inPuzzle,score});
+  track({lines,perfect:perfectHit,streak,gain,mode,puzzle:perfectHit&&inPuzzle,score,kittens:kitN});
   if(lines){if(perfectHit)sfx.perfect();else sfx.clear(lines,streak)}else sfx.place();
   if(!lines)afterTurn();
   saveGames();
@@ -776,6 +969,7 @@ const sfx={
   clear(lines,st){const i=Math.min(Math.max(st,1)-1,6);for(let k=0;k<Math.min(lines,4);k++)bell(SCALE[Math.min(i+k*2,SCALE.length-1)],k*.08,.22)},
   perfect(){[0,2,4,5,7,9,10].forEach((n,k)=>bell(SCALE[n],k*.085,.2));tone(2637,.65,.6,'sine',.05)},
   scene(){for(let k=0;k<7;k++)tone(SCALE[4+Math.floor(Math.random()*7)]*2,k*.06,.3,'sine',.05)},
+  meow(){tone(620,0,.12,'triangle',.16,900);tone(900,.11,.3,'triangle',.16,480);tone(1240,0,.4,'sine',.03,700)},
   over(){[392,329.63,261.63].forEach((f,k)=>tone(f,k*.2,.5,'triangle',.18,f*.97))}
 };
 function showSnd(){const b=$('snd');b.setAttribute('aria-pressed',sndOn);b.setAttribute('aria-label',sndOn?'Sound on':'Sound off');b.title=sndOn?'Sound on':'Sound off'}
@@ -828,7 +1022,7 @@ trayEl.addEventListener('pointerdown',e=>{
   e.preventDefault();
   drag={i,pos:null,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,hw:size(p.s),key:null};
   const {cs}=cellSize(),[h,w]=size(p.s),on=new Set(p.s.map(q=>q[0]*w+q[1]));
-  let html='';for(let j=0;j<h*w;j++)html+=on.has(j)?`<i class="b" style="--k:${p.k}"></i>`:'<i></i>';
+  const html=pieceHTML(p);
   ghost.style.gridTemplateColumns=`repeat(${w},${cs}px)`;ghost.style.gridAutoRows=cs+'px';
   ghost.innerHTML=html;
   slot.style.visibility='hidden';

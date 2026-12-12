@@ -11,10 +11,10 @@ r('<meta name="viewport" content="width=device-width,initial-scale=1">',
   '<link rel="manifest" href="manifest.webmanifest">\n'
   '<link rel="apple-touch-icon" href="icon-180.png">\n'
   '<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">\n'
-  '<meta name="theme-color" content="#151845">\n'
+  '<meta name="theme-color" content="#3b2230">\n'
   '<meta name="apple-mobile-web-app-capable" content="yes">\n'
   '<meta name="mobile-web-app-capable" content="yes">\n'
-  '<meta name="apple-mobile-web-app-title" content="Block Bloom">\n'
+  '<meta name="apple-mobile-web-app-title" content="Purrfect Fit">\n'
   '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">')
 r('</style>', 'main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(28px,env(safe-area-inset-bottom));padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}\n</style>')
 r('</body>', """<script>
