@@ -19,7 +19,7 @@ A cosy cat café block puzzle for the browser and the phone home screen: drag so
 
 ## Install on a phone
 
-The game runs from GitHub Pages at `https://masvike.github.io/Block-bloom/`.
+The game runs from GitHub Pages at `https://masvike.github.io/purrfect-fit/`.
 
 - **iPhone:** open the address in Safari → Share → Add to Home Screen
 - **Android:** open it in Chrome → ⋮ menu → Install app
