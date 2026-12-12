@@ -167,7 +167,7 @@ h1 small{display:block;font-size:12px;font-weight:600;color:var(--soft);letter-s
 .frame{position:relative;padding:9px;border-radius:22px;
  background:repeating-linear-gradient(91deg,#ffffff0b 0 2px,transparent 2px 9px,#00000012 9px 11px,transparent 11px 21px,#ffffff06 21px 24px,transparent 24px 37px),linear-gradient(180deg,var(--wood1),var(--wood2) 55%,var(--wood3));
  box-shadow:0 0 0 2px #2e180b,0 14px 32px #0009,inset 0 2px 0 #ffdcae70,inset 0 -3px 0 #4f2a14}
-#board{position:relative;display:grid;grid-template-columns:repeat(var(--n,8),1fr);gap:var(--g,3px);padding:6px;border-radius:14px;
+#board{position:relative;display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));grid-template-rows:repeat(var(--n,8),minmax(0,1fr));gap:var(--g,3px);padding:6px;border-radius:14px;
  background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--deep),#fff 7%),var(--deep) 75%);box-shadow:inset 0 3px 10px #000a,0 0 0 2px #4f2a14,0 1px 0 3px #ffd9a833;aspect-ratio:1;touch-action:none}
 /* empty cell: sunken felt */
 .c{position:relative;border-radius:26%;background:radial-gradient(#ffffff0c .6px,transparent .9px) 0 0/3px 3px,var(--cell);box-shadow:inset 0 2px 3px #0007,inset 0 -1px 0 #ffffff14}
@@ -256,7 +256,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .album{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
 .al{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:12px;background:#24140c99;box-shadow:inset 0 0 0 1px #f3c58a26;font-size:11px;line-height:1.2;text-align:center}
 .al svg{position:static;transform:none;width:40px;height:40px}.al b{font-size:12px;color:#ffe0a8}.al.no svg{filter:brightness(0) opacity(.35)}.al.no span{color:#c9ad92}
-.c.kt .cat,.p i.kt .cat,#ghost i.kt .cat{position:absolute;inset:6%;width:88%;height:88%;z-index:1;filter:drop-shadow(0 1px 1px #0006)}
+.c .cat,.p i .cat,#ghost i .cat{position:absolute;inset:6%;width:88%;height:88%;z-index:1;filter:drop-shadow(0 1px 1px #0006)}
 .c.kt::after,.p i.kt::after,#ghost i.kt::after{display:none}
 .hop{position:absolute;z-index:8;pointer-events:none;animation:hop 1.3s cubic-bezier(.3,.8,.4,1) forwards}
 .hop svg{width:100%;height:100%;filter:drop-shadow(0 3px 4px #0007)}
@@ -394,7 +394,7 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(28px,env(
     </div>
   </div>
   <div id="tray"></div>
-  <div class="row"><span><span data-t="hint">Fill a row or column to clear it.</span> <small class="ver">v24</small></span><span class="btns"><button id="flw" aria-label="Kittens and goals"><span class="fi" id="flwi"></span><span id="flwv">0</span><i id="flwd"></i></button><button id="snd" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="no" d="M16 9l6 6M22 9l-6 6" stroke="#ff7a7a" stroke-width="2.4" stroke-linecap="round"/></svg></button></span></div>
+  <div class="row"><span><span data-t="hint">Fill a row or column to clear it.</span> <small class="ver">v25</small></span><span class="btns"><button id="flw" aria-label="Kittens and goals"><span class="fi" id="flwi"></span><span id="flwv">0</span><i id="flwd"></i></button><button id="snd" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="no" d="M16 9l6 6M22 9l-6 6" stroke="#ff7a7a" stroke-width="2.4" stroke-linecap="round"/></svg></button></span></div>
 </main>
 <div id="ghost"></div>
 <div id="petals" aria-hidden="true"></div>
@@ -933,7 +933,7 @@ function place(i,R,c){
     if(perfect){const f=$('frame');f.classList.remove('glow');void f.offsetWidth;f.classList.add('glow');
       if(!reduced.matches){const all=new Set(cells.map((_,j)=>j));setTimeout(()=>{if(!grid.some(v=>v))burstAt(all)},250)}
       const g1=grid;setTimeout(()=>{if(g1===grid&&!grid.some(v=>v))nextScene()},700);}
-    const g0=grid;setTimeout(()=>{if(g0!==grid)return;full.forEach(j=>{if(!grid[j]){cells[j].className='c';cells[j].style.setProperty('--k','')}});redoPreview();afterTurn()},300);
+    const g0=grid;setTimeout(()=>{if(g0!==grid)return;full.forEach(j=>{if(!grid[j]){const d=cells[j];d.className='c';d.style.setProperty('--k','');d.dataset.kt='';d.innerHTML=''}});redoPreview();afterTurn()},300);
   }
   else if(streak&&++miss>=3){streak=0;miss=0}
   showStreak(!!lines);
