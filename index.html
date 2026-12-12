@@ -304,7 +304,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .stats div{padding:8px 10px;border-radius:12px;background:#24140c99;box-shadow:inset 0 0 0 1px #f3c58a26;font-size:13px;color:#e8cfb4;line-height:1.2}
 .stats b{display:block;font-size:20px;color:#fff}
 #prog .close{width:100%;margin-top:14px}
-.row button#snd{flex:none;width:48px;min-height:44px;padding:0;display:grid;place-items:center}
+.row button#snd,.row button#mus{flex:none;width:48px;min-height:44px;padding:0;display:grid;place-items:center}
 #snd svg,#mus svg{width:24px;height:24px}#snd[aria-pressed=true] .no,#snd[aria-pressed=false] .w,#mus[aria-pressed=true] .no{display:none}
 .ver{opacity:.6;font-size:11px;white-space:nowrap}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--soft);font-size:14px;line-height:1.3;text-shadow:0 1px 2px #000c}
@@ -434,7 +434,7 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(28px,env(
     </div>
   </div>
   <div id="tray"></div>
-  <div class="row"><span><span data-t="hint">Fill a row or column to clear it.</span> <small class="ver">v34</small></span><span class="btns"><button id="flw" aria-label="Kittens and goals"><span class="fi" id="flwi"></span><span id="flwv">0</span><i id="flwd"></i></button><button id="mus" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l10-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.8" fill="currentColor"/><circle cx="16.5" cy="15.5" r="2.8" fill="currentColor"/><path class="no" d="M3 3l18 18" stroke="#ff7a7a" stroke-width="2.4" stroke-linecap="round"/></svg></button><button id="snd" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="no" d="M16 9l6 6M22 9l-6 6" stroke="#ff7a7a" stroke-width="2.4" stroke-linecap="round"/></svg></button></span></div>
+  <div class="row"><span><span data-t="hint">Fill a row or column to clear it.</span> <small class="ver">v35</small></span><span class="btns"><button id="flw" aria-label="Kittens and goals"><span class="fi" id="flwi"></span><span id="flwv">0</span><i id="flwd"></i></button><button id="mus" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l10-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.8" fill="currentColor"/><circle cx="16.5" cy="15.5" r="2.8" fill="currentColor"/><path class="no" d="M3 3l18 18" stroke="#ff7a7a" stroke-width="2.4" stroke-linecap="round"/></svg></button><button id="snd" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="no" d="M16 9l6 6M22 9l-6 6" stroke="#ff7a7a" stroke-width="2.4" stroke-linecap="round"/></svg></button></span></div>
 </main>
 <div id="ghost"></div>
 <div id="petals" aria-hidden="true"></div>
