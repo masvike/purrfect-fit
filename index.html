@@ -434,7 +434,7 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(28px,env(
     </div>
   </div>
   <div id="tray"></div>
-  <div class="row"><span><span data-t="hint">Fill a row or column to clear it.</span> <small class="ver">v37</small></span><span class="btns"><button id="flw" aria-label="Kittens and goals"><span class="fi" id="flwi"></span><span id="flwv">0</span><i id="flwd"></i></button><button id="mus" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l10-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.8" fill="currentColor"/><circle cx="16.5" cy="15.5" r="2.8" fill="currentColor"/><path class="no" d="M3 3l18 18" stroke="#ff7a7a" stroke-width="2.4" stroke-linecap="round"/></svg></button><button id="snd" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="no" d="M16 9l6 6M22 9l-6 6" stroke="#ff7a7a" stroke-width="2.4" stroke-linecap="round"/></svg></button></span></div>
+  <div class="row"><span><span data-t="hint">Fill a row or column to clear it.</span> <small class="ver">v38</small></span><span class="btns"><button id="flw" aria-label="Kittens and goals"><span class="fi" id="flwi"></span><span id="flwv">0</span><i id="flwd"></i></button><button id="mus" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l10-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.8" fill="currentColor"/><circle cx="16.5" cy="15.5" r="2.8" fill="currentColor"/><path class="no" d="M3 3l18 18" stroke="#ff7a7a" stroke-width="2.4" stroke-linecap="round"/></svg></button><button id="snd" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="no" d="M16 9l6 6M22 9l-6 6" stroke="#ff7a7a" stroke-width="2.4" stroke-linecap="round"/></svg></button></span></div>
 </main>
 <div id="ghost"></div>
 <div id="petals" aria-hidden="true"></div>
@@ -931,6 +931,13 @@ $('prog').addEventListener('click',e=>{
   if(e.target.id==='prog')$('prog').hidden=true;
 });
 $('flwv').textContent=catTotal();$('flwi').innerHTML=catSVG(0,true);
+// background sleeping cat: draw it with the same kitten as on the board (one breed per scene)
+{const PET=[0,1,6,3,5];
+ document.querySelectorAll('#scene .pet').forEach((pet,i)=>{
+   pet.querySelectorAll('.br,.zz,[stroke-dasharray]').forEach(e=>e.remove());
+   pet.insertAdjacentHTML('beforeend',catSVG(PET[i%PET.length],false));
+   const c=pet.lastElementChild;c.setAttribute('x','26');c.setAttribute('y','-14');c.setAttribute('width','68');c.setAttribute('height','68');
+ });}
 {const sw=(el,h,cls)=>{if(!el)return;const t=document.createElement('div');t.innerHTML=h;const v=t.firstChild;v.setAttribute('class',cls);v.removeAttribute('style');el.replaceWith(v)};sw(document.querySelector('.brand>svg'),catSVG(0,true),'cat aw');sw(document.querySelector('#over .card>svg'),catSVG(1),'cat')} // logo + game-over cat share the kitten design
 let pzm=0; // moves left in a puzzle start
 function start(fresh){
