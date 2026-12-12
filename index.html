@@ -434,7 +434,7 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(28px,env(
     </div>
   </div>
   <div id="tray"></div>
-  <div class="row"><span><span data-t="hint">Fill a row or column to clear it.</span> <small class="ver">v35</small></span><span class="btns"><button id="flw" aria-label="Kittens and goals"><span class="fi" id="flwi"></span><span id="flwv">0</span><i id="flwd"></i></button><button id="mus" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l10-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.8" fill="currentColor"/><circle cx="16.5" cy="15.5" r="2.8" fill="currentColor"/><path class="no" d="M3 3l18 18" stroke="#ff7a7a" stroke-width="2.4" stroke-linecap="round"/></svg></button><button id="snd" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="no" d="M16 9l6 6M22 9l-6 6" stroke="#ff7a7a" stroke-width="2.4" stroke-linecap="round"/></svg></button></span></div>
+  <div class="row"><span><span data-t="hint">Fill a row or column to clear it.</span> <small class="ver">v36</small></span><span class="btns"><button id="flw" aria-label="Kittens and goals"><span class="fi" id="flwi"></span><span id="flwv">0</span><i id="flwd"></i></button><button id="mus" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l10-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.8" fill="currentColor"/><circle cx="16.5" cy="15.5" r="2.8" fill="currentColor"/><path class="no" d="M3 3l18 18" stroke="#ff7a7a" stroke-width="2.4" stroke-linecap="round"/></svg></button><button id="snd" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="no" d="M16 9l6 6M22 9l-6 6" stroke="#ff7a7a" stroke-width="2.4" stroke-linecap="round"/></svg></button></span></div>
 </main>
 <div id="ghost"></div>
 <div id="petals" aria-hidden="true"></div>
@@ -1160,7 +1160,7 @@ const sfx={
   clear(lines,st){const i=Math.min(Math.max(st,1)-1,6);for(let k=0;k<Math.min(lines,4);k++)bell(SCALE[Math.min(i+k*2,SCALE.length-1)],k*.08,.22)},
   perfect(){[0,2,4,5,7,9,10].forEach((n,k)=>bell(SCALE[n],k*.085,.2));tone(2637,.65,.6,'sine',.05)},
   scene(){for(let k=0;k<7;k++)tone(SCALE[4+Math.floor(Math.random()*7)]*2,k*.06,.3,'sine',.05)},
-  pop(){tone(520,0,.08,'square',.06,180);tone(1500,0,.05,'sine',.05,900)},
+  pop(){tone(240,0,.07,'triangle',.12,320);tone(784,.03,.1,'sine',.11,1046);tone(1175,.1,.16,'sine',.1,1568);tone(2093,.18,.22,'sine',.035)},
   meow(){tone(620,0,.12,'triangle',.16,900);tone(900,.11,.3,'triangle',.16,480);tone(1240,0,.4,'sine',.03,700)},
   over(){[392,329.63,261.63].forEach((f,k)=>tone(f,k*.2,.5,'triangle',.18,f*.97))}
 };
