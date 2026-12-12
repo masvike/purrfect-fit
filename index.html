@@ -49,7 +49,7 @@ body{margin:0;background:var(--sky2);color:var(--ink);font:16px/1.5 "Baloo 2",sy
 .moon::before{width:12px;height:12px;left:32px;top:13px}
 .moon::after{width:8px;height:8px;left:16px;top:34px}
 /* sleeping cat on a cushion (in every scene) */
-.pet{width:clamp(96px,26vw,150px);height:auto;aspect-ratio:120/76;z-index:3}
+.pet{width:clamp(96px,26vw,150px);height:auto;aspect-ratio:120/76;z-index:3;overflow:visible}
 .pet .cu{fill:var(--cush)}
 .pet .cf{fill:var(--napc)}
 .pet .ct{stroke:var(--napc)}
@@ -345,6 +345,7 @@ h1{white-space:nowrap;font-size:clamp(17px,5.4vw,22px)}.hdr{flex:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (min-width:600px){.frame{width:min(100%,max(260px,calc(100dvh - 400px)))}}
+@media (max-width:600px){.sc-night .pet,.sc-aurora .pet,.sc-castle .pet{right:auto;left:3%}.sc-night .plant{left:auto;right:4%}}
 main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(28px,env(safe-area-inset-bottom));padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
 </style>
 </head>
@@ -460,7 +461,7 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(28px,env(
     <div id="pgoals"></div>
     <h3>Kitten album</h3><div class="meta" id="palbn"></div><div class="album" id="palbum"></div>
     <h3>Stats</h3><div class="stats" id="pstats"></div>
-    <div class="meta ver">Purrfect Fit v40</div>
+    <div class="meta ver">Purrfect Fit v41</div>
     <button class="close" id="pclose">Close</button>
   </div>
 </div>
@@ -985,7 +986,7 @@ $('flwv').textContent=catTotal();$('flwi').innerHTML=catSVG(prog.fav,true);
  document.querySelectorAll('#scene .pet').forEach(pet=>{const sc=(pet.closest('.x').className.match(/sc-(\w+)/)||[])[1];
    pet.querySelectorAll('.br,.zz,[stroke-dasharray]').forEach(e=>e.remove());
    pet.insertAdjacentHTML('beforeend',catSVG(PET[sc]??0,false));
-   const c=pet.lastElementChild;c.setAttribute('x','26');c.setAttribute('y','-14');c.setAttribute('width','68');c.setAttribute('height','68');
+   const c=pet.lastElementChild;c.setAttribute('x','26');c.setAttribute('y','-12');c.style.overflow='visible';c.setAttribute('width','68');c.setAttribute('height','68');
  });}
 {const sw=(el,h,cls)=>{if(!el)return;const t=document.createElement('div');t.innerHTML=h;const v=t.firstChild;v.setAttribute('class',cls);v.removeAttribute('style');el.replaceWith(v)};sw(document.querySelector('.brand>svg'),catSVG(0,true),'cat aw');sw(document.querySelector('#over .card>svg'),catSVG(1),'cat')} // logo + game-over cat share the kitten design
 let pzm=0; // moves left in a puzzle start
