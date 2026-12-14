@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Purrfect Fit">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Purrfect Fit</title>
-<meta name="claude:search" content="Purrfect Fit, a cosy cat-café block puzzle in three board sizes (8×8, 10×10 and 12×12): drag three pieces at a time onto the board and fill full rows or columns to clear them; each cleared block scores 10 points, with bonuses for big clears, streaks and clearing the whole board. Blocks look like soft stitched cushions on a felt board in a wooden tray, sleeping kittens of 12 breeds ride on some of them, and the scenery rotates through a cat café with pendant lamps, a rainy window, a sunny garden, a snowy window and a rooftop at night, each with a cat napping on a cushion. Interface in English.">
+<meta name="claude:search" content="Purrfect Fit, a cosy cat-café block puzzle in three board sizes (8×8, 10×10 and 12×12): drag three pieces at a time onto the board and fill full rows or columns to clear them; each cleared block scores 10 points, with bonuses for big clears, streaks and clearing the whole board. Blocks look like soft stitched cushions on a felt board in a wooden tray, sleeping kittens of 25 breeds ride on some of them, and the scenery rotates through a cat café with pendant lamps, a rainy window, a sunny garden, a snowy window and a rooftop at night, each with a cat napping on a cushion. Interface in English.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -144,7 +144,7 @@ body{margin:0;background:var(--sky2);color:var(--ink);font:16px/1.5 "Baloo 2",sy
 main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:12px 14px 28px;display:flex;flex-direction:column;gap:10px;min-height:100%}
 header{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .brand{display:flex;align-items:center;gap:8px}
-.brand svg{width:42px;height:42px;flex:none;filter:drop-shadow(0 2px 2px #0006)}
+.brand svg,.brand>.cat{width:42px;height:42px;flex:none;filter:drop-shadow(0 2px 2px #0006)}
 h1{margin:0;font-size:22px;font-weight:800;line-height:1;letter-spacing:.3px;color:#fff;text-shadow:0 2px 0 #0007,0 0 12px #0006}
 h1 small{display:block;font-size:12px;font-weight:600;color:var(--soft);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px;text-shadow:0 1px 2px #000a}
 #best{display:flex;gap:6px;align-items:center;padding:4px 12px 4px 8px;min-height:40px;border-radius:99px;background:var(--panel);box-shadow:inset 0 0 0 2px #ffc65c55;color:var(--gold);font-size:20px;font-weight:800}
@@ -240,7 +240,7 @@ h1 small{display:block;font-size:12px;font-weight:600;color:var(--soft);letter-s
 .card{position:relative;width:min(280px,100%);padding:30px 18px 18px;border-radius:20px;text-align:center;
  background:radial-gradient(circle at 50% 0,#ffffff12,transparent 60%),linear-gradient(180deg,#5a3624,#3a2116);box-shadow:0 0 0 2px #e9b98066,0 0 0 6px #2a170e,0 20px 40px #000a,inset 0 2px 0 #ffffff26;animation:card .45s cubic-bezier(.2,1.4,.4,1)}
 @keyframes card{from{transform:translateY(30px) scale(.85);opacity:0}}
-.card>svg{position:absolute;left:50%;top:-38px;width:66px;height:66px;transform:translateX(-50%);filter:drop-shadow(0 3px 3px #0007)}
+.card>svg,.card>.cat{position:absolute;left:50%;top:-38px;width:66px;height:66px;transform:translateX(-50%);filter:drop-shadow(0 3px 3px #0007)}
 .card b{display:block;font-size:28px;line-height:1.1;margin-top:6px}
 .card p{margin:4px 0 0;color:#f3dcc2;font-size:14px;letter-spacing:1px;text-transform:uppercase}
 #final{display:block;font-size:52px;font-weight:800;line-height:1.1;color:var(--gold);text-shadow:0 3px 0 #7a4210}
@@ -255,7 +255,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #reset:active,.row button:active{transform:translateY(2px);box-shadow:0 1px 0 #4a2712,inset 0 1px 0 #ffd6a866}
 .row .btns{display:flex;gap:6px;flex:none}
 .row button#flw{display:flex;align-items:center;gap:4px;min-height:44px;padding:4px 12px 4px 8px;font-size:16px;color:#fff;background:var(--panel);box-shadow:inset 0 0 0 2px #ffc65c88;border-radius:99px}
-#flw .fi{display:block;width:24px;height:24px}#flw .fi svg{width:24px;height:24px;display:block}#flw.pop{animation:pl .5s ease-out}
+#flw .fi{display:block;width:24px;height:24px}#flw .fi svg,#flw .fi .cat{width:24px;height:24px;display:block}#flw .fi .cat{width:28px;height:28px;margin:-2px}#flw.pop{animation:pl .5s ease-out}
 #flw i{font-style:normal;font-size:12px;color:#ffe0a8;margin-left:2px}
 #prog{position:fixed;inset:0;z-index:30;display:block;padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;background:#140b07e8}
 #prog[hidden]{display:none}
@@ -274,7 +274,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .al.gold{background:linear-gradient(180deg,#5a3a10,#2a1a08)}.al.no.gold .lock{font-size:30px;line-height:40px;color:#ffd84a;opacity:.6}
 button.al{border:0;font:inherit;color:inherit;cursor:pointer;min-height:44px;box-shadow:none}
 .al{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:12px;background:#24140c99;box-shadow:inset 0 0 0 1px #f3c58a26;font-size:11px;line-height:1.2;text-align:center}
-.al svg{position:static;transform:none;width:40px;height:40px}.al b{font-size:12px;color:#ffe0a8}.al.no svg{filter:brightness(0) opacity(.35)}.al.no span{color:#c9ad92}
+.al .cat{width:54px;height:54px;flex:none;margin:-2px 0 1px}.al b{font-size:12px;color:#ffe0a8}.al.no .cat img{filter:brightness(0) opacity(.35)}.al.no .cat .kz{display:none}.al.no span{color:#c9ad92}
+.cat{position:relative;display:block}.cat>img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.cat .kz{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.cat .bl{opacity:0;animation:kbk 4.6s linear infinite;animation-delay:var(--kd,0s)}
+@keyframes kbk{0%,92.9%{opacity:0}93%,96.9%{opacity:1}97%,100%{opacity:0}}
+.pet image.br{transform-origin:50% 100%}
 .c .cat,.p i .cat,#ghost i .cat{position:absolute;inset:2%;width:96%;height:96%;z-index:1;filter:drop-shadow(0 1px 1px #0006)}
 .cat{overflow:visible}.cat *{transform-box:fill-box}
 .cat.sl{animation:kbr 3.6s ease-in-out infinite;transform-origin:50% 92%}
@@ -294,7 +299,7 @@ button.al{border:0;font:inherit;color:inherit;cursor:pointer;min-height:44px;box
 .al.no .kz,.al.no .cat{animation:none}
 .c.kt::after,.p i.kt::after,#ghost i.kt::after{display:none}
 .kit-fly{position:absolute;z-index:9;pointer-events:none;will-change:transform}
-.kit-fly svg{width:100%;height:100%;filter:drop-shadow(0 4px 4px #0008)}
+.kit-fly .cat{width:136%;height:136%;margin:-30% 0 0 -18%;filter:drop-shadow(0 4px 4px #0008)}
 .kit-fly .kw{animation:kwh .2s ease-in-out infinite alternate}
 .paw-mark{position:absolute;inset:18%;z-index:2;opacity:.85;animation:pm .5s ease-in-out infinite alternate;pointer-events:none}
 .paw-mark svg,.paw-pop svg{width:100%;height:100%;display:block}
@@ -328,8 +333,8 @@ button.al{border:0;font:inherit;color:inherit;cursor:pointer;min-height:44px;box
 @keyframes ear{0%,80%,86%,100%{transform:rotate(0)}83%{transform:rotate(-12deg)}}
 h1{white-space:nowrap;font-size:clamp(17px,5.4vw,22px)}.hdr{flex:none}
 @media (max-width:340px){#reset small{display:none}#reset{padding:4px 12px}}
-@media (max-width:420px){.brand>svg{display:none}}
-@media (max-width:380px){.brand svg{width:32px;height:32px}.brand{gap:6px}header{gap:6px}.hdr{gap:6px}#reset{padding:4px 10px 4px 8px;gap:4px}#reset small{font-size:13px}#best{padding:4px 10px 4px 6px;font-size:18px}#score{font-size:50px}h1{font-size:19px}.slot{height:100px}#tray{min-height:112px}}
+@media (max-width:420px){.brand>svg,.brand>.cat{display:none}}
+@media (max-width:380px){.brand svg,.brand>.cat{width:32px;height:32px}.brand{gap:6px}header{gap:6px}.hdr{gap:6px}#reset{padding:4px 10px 4px 8px;gap:4px}#reset small{font-size:13px}#best{padding:4px 10px 4px 6px;font-size:18px}#score{font-size:50px}h1{font-size:19px}.slot{height:100px}#tray{min-height:112px}}
 /* phones: the game fills the screen, so bring the napping cat and its props into the strip below the buttons */
 @media (max-width:600px){
  .lamp{display:none}
@@ -461,7 +466,7 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(28px,env(
     <div id="pgoals"></div>
     <h3>Kitten album</h3><div class="meta" id="palbn"></div><div class="album" id="palbum"></div>
     <h3>Stats</h3><div class="stats" id="pstats"></div>
-    <div class="meta ver">Purrfect Fit v41</div>
+    <div class="meta ver">Purrfect Fit v42</div>
     <button class="close" id="pclose">Close</button>
   </div>
 </div>
@@ -519,66 +524,213 @@ const isReg=i=>i!==GOLD;
 const REG=BREEDS.length-1; // how many regular breeds
 const ALBUM=BREEDS.map((_,i)=>i).filter(isReg).concat([GOLD]); // album order: regular breeds, golden last
 const KITTEN_CHANCE=.35,KITTEN_POINTS=50; // kittens per set of pieces; points per woken kitten (times the streak) // chance that a new set of pieces brings a sleeping kitten
-// kitten portraits (32×32): asleep = curled loaf with tail and tucked paws, breathing; awake = sitting, big eyes, waving paw.
-// No ids/gradients, so any number of kittens can share the page.
-const CAT_EYE=['#7cc05a','#f0b93a','#e6d84a','#6fb8ff','#93c75a','#a6d96a','#e8a33a','#4f9fff','#f1b84a','#7cc25a','#6fc0e8','#e2b23a','#4fb7ff',
- '#f3b23a','#5b9cff','#f0b93a','#7cc05a','#6fb8ff','#a6d96a','#7cc25a','#f3b23a','#7fe08a','#7cc05a','#e2b23a','#5b9cff'];
-let catN=0;
-function catSVG(b,awake){
-  const out=catSVG0(b,awake);
-  if(b!==GOLD)return out;
-  const crown=awake?'<g transform="translate(9.2 -1.6) scale(.85)"><path d="M1 7 2.6 1.8l3 3.2L8 0l2.4 5 3-3.2L15 7z" fill="#ffd84a" stroke="#9a6400" stroke-width=".8" stroke-linejoin="round"/><circle cx="8" cy="4.6" r="1.1" fill="#ff5a8a"/></g>':'<g transform="translate(3 6) scale(.7) rotate(-14)"><path d="M1 7 2.6 1.8l3 3.2L8 0l2.4 5 3-3.2L15 7z" fill="#ffd84a" stroke="#9a6400" stroke-width=".8" stroke-linejoin="round"/></g>';
-  return out.replace(/<\/svg>$/,crown+'</svg>');
-}
-function catSVG0(b,awake){
-  const B=BREEDS[b]||BREEDS[0],[name,fur,two,pat]=B;
+// ---------- kitten art: chibi kittens in the Pocket Purr style ----------
+// Drawn on a canvas once per breed / pose / face / size and kept as an image URL, so the board and
+// the drag ghost only ever show plain <img>s. Poses: 'sit' (awake), 'curl' (asleep on a block, compact),
+// 'sleep' (stretched out on the scene cushion), 'head' (icons). Faces: null (open eyes), 'blink', 'sleep',
+// 'happy', 'worry', 'surprise'. lod 1 = simplified for tiny cells (thicker lines, no whiskers).
+// coats, by breed index (same order as BREEDS): fur, fur2 = stripes/patches/points, fur3 = 2nd patch colour,
+// belly = chest/paws, muz = muzzle, ear = inner ear, iris (irisL/irisR for odd eyes), lid/ln/wh = line colours
+// on dark coats, paw, pat = stripes|none|patches|points|tux|socks|van|spots|rosettes, plus extras:
+// mark:'m' (tabby M), tufts (lynx ear tips), ruff (fluffy bib), bigEar+wrinkle (sphynx), heart, crown (royal)
+const COATS=[
+ {fur:'#ffb37e',fur2:'#ec8546',belly:'#fff3e6',pat:'stripes'}, // Ginger
+ {fur:'#bcc2cf',fur2:'#a2a9b8',belly:'#eef0f5',muz:'#f3f4f8',pat:'none',iris:'#f2c14e'}, // Grey
+ {fur:'#2f2a38',fur2:'#221e29',belly:'#4b4356',ear:'#e88aa8',iris:'#ffcf45',pat:'none',paw:'#453d50',lid:'#e4d8f4',ln:'#e9dff7',wh:'#ffffff'}, // Midnight
+ {fur:'#ffffff',fur2:'#eee8f6',belly:'#fff4f8',ear:'#ffb3c6',irisL:'#5fb2ff',irisR:'#f2c14e',iris:'#5fb2ff',pat:'none'}, // Snowball
+ {fur:'#c9a27a',fur2:'#7a5638',belly:'#f6e7d4',iris:'#9bd16a',pat:'stripes',mark:'m'}, // Tabby
+ {fur:'#3c3446',fur2:'#2a2331',belly:'#ffffff',ear:'#ff9fb8',iris:'#a6d65a',pat:'tux',paw:'#ffffff',lid:'#e4d8f4',wh:'#ffffff'}, // Tuxedo
+ {fur:'#fffaf3',fur2:'#f7a35a',fur3:'#4f4050',belly:'#ffffff',ear:'#ffaabd',pat:'patches',pk:'calico',earL:'#4f4050',earR:'#f7a35a'}, // Calico
+ {fur:'#fbf0df',fur2:'#7a5545',belly:'#fffaf2',ear:'#d7a597',iris:'#5aa8ff',pat:'points',paw:'#8a6352',ln:'#2e1d26'}, // Siamese
+ {fur:'#dccbec',fur2:'#c3add9',belly:'#f7f0fc',ear:'#ffb3c8',iris:'#f2b04e',pat:'none'}, // Lilac
+ {fur:'#f4b862',fur2:'#7a4a22',fur3:'#c9813c',belly:'#fff1dc',iris:'#9bd16a',pat:'rosettes'}, // Bengal
+ {fur:'#f7cfc4',fur2:'#e2a091',belly:'#fbe1da',muz:'#fbe1da',ear:'#f392ab',iris:'#7fd0a8',pat:'none',bigEar:1,wrinkle:1}, // Sphynx
+ {fur:'#e9b25a',fur2:'#b8782e',belly:'#fff4dc',iris:'#7cc05a',pat:'stripes',tufts:1,ruff:1}, // Golden Maine
+ {fur:'#ffd65c',fur2:'#f3a935',belly:'#fff8da',ear:'#ff9fb8',iris:'#4fa8ff',pat:'stripes',crown:1,ruff:1,glint:1}, // Royal Gold
+ {fur:'#4a3940',fur2:'#e2823c',fur3:'#f3b878',belly:'#f1c592',ear:'#f29aaf',iris:'#f2a83b',pat:'patches',pk:'tortie',earL:'#e2823c',paw:'#5a4650',lid:'#f1e2d2',wh:'#ffffff'}, // Tortie
+ {fur:'#f4f5fb',fur2:'#7584a6',belly:'#ffffff',ear:'#c3b6d0',iris:'#5aa8ff',pat:'points',paw:'#8a96b4',ln:'#2e2440'}, // Blue Point
+ {fur:'#8a5a40',fur2:'#6e4430',belly:'#b98a6c',ear:'#f0a0b0',iris:'#f2c14e',pat:'none',paw:'#9c6b50',lid:'#f6e6da',ln:'#f6e6da',wh:'#fff3ea'}, // Chocolate
+ {fur:'#ffe8c8',fur2:'#f1cb94',belly:'#fffaf2',ear:'#ffb3c4',pat:'stripes'}, // Cream
+ {fur:'#fffaf3',fur2:'#ef9346',belly:'#ffffff',iris:'#f2b04e',pat:'van'}, // Van
+ {fur:'#57535f',fur2:'#45414c',belly:'#ffffff',muz:'#ffffff',paw:'#ffffff',iris:'#ffcf45',pat:'socks',lid:'#ece4f6',wh:'#ffffff'}, // Socks
+ {fur:'#dfe3ea',fur2:'#6b7282',belly:'#f7f8fb',iris:'#7cc96a',pat:'stripes'}, // Silver Tabby
+ {fur:'#ffb37e',fur2:'#ec8546',belly:'#ffffff',muz:'#ffffff',paw:'#ffffff',pat:'stripes',socks:1}, // Ginger Socks
+ {fur:'#8798b4',fur2:'#7587a3',belly:'#a9b7cc',muz:'#a3b2c8',ear:'#f0a3b8',iris:'#7fe08a',pat:'none'}, // Russian Blue
+ {fur:'#ffcbb0',fur2:'#ffad8e',belly:'#fff1e8',ear:'#ff9fb8',pat:'none',heart:1}, // Peach
+ {fur:'#e6cda6',fur2:'#7a5432',belly:'#fbf0de',iris:'#f2b04e',pat:'spots'}, // Ocicat
+ {fur:'#fbf3e6',fur2:'#86664f',belly:'#ffffff',ear:'#d7a597',iris:'#5aa8ff',pat:'points',paw:'#ffffff',ln:'#2e1d26',ruff:1}]; // Ragdoll
+const KIT=(()=>{
+  const TAU=Math.PI*2,OUT='#5b3a55',EYE='#33203b',BLUSH='rgba(255,120,160,.42)',NOSE='#ff86a6';
+  const BASE={fur:'#ffb37e',fur2:'#ec8546',fur3:null,belly:'#fff3e6',muz:null,ear:'#ff9fb8',iris:null,irisL:null,irisR:null,lid:null,ln:null,wh:null,paw:null,earL:null,earR:null,pat:'stripes',pk:null};
   const hx=h=>{const n=parseInt(h.slice(1),16);return [n>>16,n>>8&255,n&255]};
-  const mix=(x,y,t)=>{const A=hx(x),C=hx(y);return '#'+A.map((v,i)=>Math.round(v+(C[i]-v)*t).toString(16).padStart(2,'0')).join('')};
-  const lum=h=>{const [r,g,bb]=hx(h);return (.3*r+.59*g+.11*bb)/255};
-  const dark=lum(fur)<.3;
-  const ol=mix(fur,'#2b1a12',dark?.45:.6),body=mix(fur,'#2b1a12',.1);
-  let muz=pat==='tux'||pat==='socks'?two:mix(fur,'#ffffff',dark?.25:.6);
-  const earC=pat==='mask'||pat==='van'?two:fur,earIn=pat==='mask'?mix(two,'#ff9fb4',.35):'#ffaec2';
-  const paw=pat==='mask'?two:muz,tailC=pat==='mask'||pat==='van'?two:pat==='tux'?fur:body;
-  const eyeC=dark?'#fff1df':'#2a1a14',mouC=lum(pat==='mask'?two:muz)<.42?'#fff1df':'#2a1a14';
-  const sw=`stroke="${ol}" stroke-width=".9" stroke-linejoin="round"`;
-  const n=catN++,d1=-((n*1.37)%3.6).toFixed(2),d2=-((n*2.3)%9).toFixed(2),d3=-((n*1.9)%6).toFixed(2);
-  const head='M16 7.3C22 7.3 26 10.8 26 15.2c0 1.1-.3 2-.8 2.8l1.6 1-2.4.6c-1.8 2.3-4.8 3.6-8.4 3.6s-6.6-1.3-8.4-3.6l-2.4-.6 1.6-1c-.5-.8-.8-1.7-.8-2.8C6 10.8 10 7.3 16 7.3z';
-  // pattern layers on the head (drawn over fur, under face)
-  let hp='',bp='',tailTip='';
-  if(pat==='tabby'){hp=`<path d="M16 8.4v3M12.9 9.1l.9 2.5M19.1 9.1l-.9 2.5M6.4 14.4h2.3M6.8 16.4l2-.4M25.6 14.4h-2.3M25.2 16.4l-2-.4" stroke="${two}" stroke-width="1.25" stroke-linecap="round"/>`;bp=two;tailTip=two}
-  else if(pat==='calico'){hp=`<path d="M6.05 15C6 10.8 9 7.9 13.2 7.4l.6 5c-3-.5-5.6.6-7.75 2.6z" fill="${two}"/><path d="M19.6 7.7c3.3.6 5.8 2.9 6.3 5.8l-4.6-1.1z" fill="#3a3340"/>`;bp=two}
-  else if(pat==='mask'){hp=`<ellipse cx="16" cy="18.2" rx="5.4" ry="4.2" fill="${two}" opacity=".9"/><path d="M8.2 13.4q1.6-1.4 3.6-.6M23.8 13.4q-1.6-1.4-3.6-.6" stroke="${two}" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>`;tailTip=two}
-  else if(pat==='spots'){hp=`<g fill="${two}"><circle cx="11.3" cy="10.4" r="1"/><circle cx="20.7" cy="10.4" r="1"/><circle cx="16" cy="9.2" r=".9"/><circle cx="7.6" cy="15.6" r=".9"/><circle cx="24.4" cy="15.6" r=".9"/><circle cx="9.4" cy="12.6" r=".7"/><circle cx="22.6" cy="12.6" r=".7"/></g>`;bp=two}
-  if(pat==='tortie'){hp=`<path d="M6.05 15C6 11 8.6 8.2 12.4 7.5l1 4.2c-2.8-.2-5.3 1.2-7.35 3.3z" fill="${two}"/><path d="M20.2 7.8c3.1.8 5.2 3.2 5.7 6.1l-3.6-.6-1.6-2.4z" fill="${two}"/><path d="M15 7.4h2.2l-.4 3.2h-1.4z" fill="${mix(two,'#ffe0a0',.3)}"/>`;bp=two;tailTip=two}
-  else if(pat==='van'){hp=`<path d="M6.2 13.6C6.8 9.8 10.6 7.3 16 7.3s9.2 2.5 9.8 6.3c-2.4-1.6-5.6-2.4-9.8-2.4s-7.4.8-9.8 2.4z" fill="${two}"/>`;tailTip=two}
-  else if(pat==='socks'){tailTip=''}
-  if(name==='Sphynx')hp=`<path d="M13 10.3q3-1.2 6 0M13.8 12q2.2-.9 4.4 0" stroke="${mix(fur,'#7a3a3a',.35)}" stroke-width=".7" fill="none" stroke-linecap="round"/>`;
-  const tufts=name==='Golden Maine'?`<path d="M7.1 4.6 6.4 1.6l1.6 2M24.9 4.6l.7-3-1.6 2" stroke="${ol}" stroke-width="1" stroke-linecap="round" fill="none"/>`:'';
-  const ears=`<path d="M6.8 13 7 4.4Q7.2 3.2 8.3 3.9L14.2 8.4z" fill="${earC}" ${sw}/><path d="M8.6 10.4 8.7 6l3.7 2.7z" fill="${earIn}"/>`;
-  const ear2=`<g class="ke"${awake?'':` style="animation-delay:${d2}s"`}><path d="M25.2 13 25 4.4Q24.8 3.2 23.7 3.9L17.8 8.4z" fill="${earC}" ${sw}/><path d="M23.4 10.4 23.3 6l-3.7 2.7z" fill="${earIn}"/></g>`;
-  const cheeks=`<ellipse cx="9.3" cy="18.4" rx="1.8" ry="1.05" fill="#ff7f9e" opacity=".55"/><ellipse cx="22.7" cy="18.4" rx="1.8" ry="1.05" fill="#ff7f9e" opacity=".55"/>`;
-  const whisk=`<path d="M4.6 17.2l3.2.7M4.9 20.1l3-.7M27.4 17.2l-3.2.7M27.1 20.1l-3-.7" stroke="${dark?'#ffffffaa':ol}" stroke-width=".55" stroke-linecap="round" opacity=".7"/>`;
-  const muzzle=pat==='mask'?'':`<ellipse cx="14.1" cy="18.7" rx="2.9" ry="2.3" fill="${muz}"/><ellipse cx="17.9" cy="18.7" rx="2.9" ry="2.3" fill="${muz}"/>`;
-  const shine=`<path d="M9.6 10.6q2.4-2.2 5.6-2.4" stroke="#fff" stroke-width="1.1" stroke-linecap="round" fill="none" opacity=".4"/>`;
-  const nose=`<path d="M14.9 17.1h2.2l-1.1 1.2z" fill="#ff7f9a" stroke="${mix('#ff7f9a','#2b1a12',.4)}" stroke-width=".4" stroke-linejoin="round"/>`;
-  const headG=`${tufts}${ears}${ear2}<path d="${head}" fill="${fur}" ${sw}/>${hp}${muzzle}${shine}${cheeks}${whisk}${nose}`;
-  if(!awake){
-    const tail=`<path d="M25.6 24.4c3.4 2.2 2.8 5.6-1.2 5.9-3.6.3-7.4.1-10.4-.3" stroke="${ol}" stroke-width="4.1" stroke-linecap="round" fill="none"/><path d="M25.6 24.4c3.4 2.2 2.8 5.6-1.2 5.9-3.6.3-7.4.1-10.4-.3" stroke="${tailC}" stroke-width="2.6" stroke-linecap="round" fill="none"/>${tailTip?`<path d="M14 30q.6-.1 1.6 0" stroke="${tailTip}" stroke-width="2.6" stroke-linecap="round"/>`:''}`;
-    const loaf=`<ellipse cx="16" cy="23.8" rx="12.2" ry="6.6" fill="${body}" ${sw}/>${bp?`<path d="M5.2 21.6q1.6.9 2.2 2.8M26.8 21.6q-1.6.9-2.2 2.8" stroke="${bp}" stroke-width="1.3" stroke-linecap="round" fill="none"/>`:''}`;
-    const paws=`<ellipse cx="11.6" cy="26.6" rx="2.7" ry="1.9" fill="${paw}" ${sw}/><ellipse cx="20.4" cy="26.6" rx="2.7" ry="1.9" fill="${paw}" ${sw}/>`;
-    const eyes=`<path d="M9.4 15.1q2.1 2 4.2 0M18.4 15.1q2.1 2 4.2 0" stroke="${eyeC}" stroke-width="1.15" fill="none" stroke-linecap="round"/>`;
-    const mouth=`<path d="M16 18.3q-.9 1-1.9.3M16 18.3q.9 1 1.9.3" stroke="${mouC}" stroke-width=".75" fill="none" stroke-linecap="round"/>`;
-    const zz=`<g class="kz" style="animation-delay:${d3}s" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M26.2 1.2h4l-4 4.2h4" stroke="#3b2418" stroke-width="2.4" opacity=".55"/><path d="M26.2 1.2h4l-4 4.2h4" stroke="#fff" stroke-width="1.2"/></g>`;
-    return `<svg class="cat sl" viewBox="0 0 32 32" aria-hidden="true" style="animation-delay:${d1}s;animation-duration:${(3.3+(b%4)*.22).toFixed(2)}s">${loaf}${tail}${paws}<g class="kh">${headG}${eyes}${mouth}</g>${zz}</svg>`;
+  const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+  const rgba=(h,a)=>{const [r,g,b]=hx(h);return `rgba(${r},${g},${b},${a})`};
+  let c,C,W=1; // context, current coat, line-weight factor (lod)
+  function ell(x,y,rx,ry,fill,stroke=true,rot=0){c.beginPath();c.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),rot,0,TAU);if(fill){c.fillStyle=fill;c.fill()}if(stroke)c.stroke()}
+  function blob(x,y,r,col){c.fillStyle=col;c.beginPath();for(let i=0;i<5;i++){const a=i*1.37+.4,px=x+Math.cos(a)*r*.42,py=y+Math.sin(a*1.3)*r*.36,r2=r*(.5+.12*(i%3));c.moveTo(px+r2,py);c.arc(px,py,r2,0,TAU)}c.fill()}
+  function clipEll(x,y,rx,ry,fn){c.save();c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.clip();fn();c.restore();c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.stroke()}
+  function sparkle(x,y,s,col){c.save();c.translate(x,y);c.scale(s,s);c.beginPath();c.moveTo(0,-6);c.quadraticCurveTo(1,-1,6,0);c.quadraticCurveTo(1,1,0,6);c.quadraticCurveTo(-1,1,-6,0);c.quadraticCurveTo(-1,-1,0,-6);c.fillStyle=col;c.fill();c.restore()}
+  function heart(x,y,s,col){c.save();c.translate(x,y);c.scale(s,s);c.beginPath();c.moveTo(0,4);c.bezierCurveTo(-9,-2,-6,-10,0,-5);c.bezierCurveTo(6,-10,9,-2,0,4);c.fillStyle=col;c.fill();c.restore()}
+  function spot(x,y,r){c.beginPath();c.ellipse(x,y,r*1.15,r,.4,0,TAU);c.fill()}
+  function rosette(x,y,r){c.fillStyle=C.fur3;spot(x,y,r);c.save();c.strokeStyle=C.fur2;c.lineWidth=r*.55;c.lineCap='round';c.beginPath();c.arc(x,y,r*1.05,.3,2.2);c.stroke();c.beginPath();c.arc(x,y,r*1.05,2.9,4.6);c.stroke();c.beginPath();c.arc(x,y,r*1.05,5.1,5.9);c.stroke();c.restore()}
+  const PATCH={calico:[[.5,-.5,.62,'fur2'],[-.55,.2,.55,'fur3'],[.15,.75,.3,'fur2']],tortie:[[-.45,-.45,.6,'fur2'],[.55,.25,.45,'fur3'],[.2,-.8,.3,'fur2'],[-.2,.7,.3,'fur3']]};
+  const SPOTS=[[-.55,-.45],[-.12,-.7],[.38,-.5],[.72,-.05],[-.78,.1],[.12,-.18],[-.4,.35],[.5,.4]];
+  function bodyPat(x,y,rx,ry,sleep){
+    const pt=C.pat;
+    if(pt==='van'||pt==='none'||pt==='tux'||pt==='socks'){if(C.glint)clipEll(x,y,rx,ry,()=>{c.fillStyle='rgba(255,255,255,.35)';c.beginPath();c.ellipse(x-rx*.35,y-ry*.55,rx*.45,ry*.25,-.3,0,TAU);c.fill()});return}
+    clipEll(x,y,rx,ry,()=>{
+      if(pt==='patches'){const m=(rx+ry)/2;for(const [a,b,r,k] of PATCH[C.pk||'calico'])blob(x+a*rx,y+b*ry,r*m,C[k])}
+      else if(pt==='points'){const gr=c.createRadialGradient(x,y+ry*.2,Math.min(rx,ry)*.4,x,y,Math.max(rx,ry)*1.05);gr.addColorStop(0,rgba(C.fur2,0));gr.addColorStop(1,rgba(C.fur2,.38));c.fillStyle=gr;c.fillRect(x-rx,y-ry,rx*2,ry*2)}
+      else if(pt==='stripes'&&sleep){c.strokeStyle=C.fur2;c.lineWidth=4.2*Math.min(W,1.3);c.lineCap='round';[-.5,-.15,.2,.55].forEach(d=>{c.beginPath();c.moveTo(x+d*rx,y-ry*1.05);c.quadraticCurveTo(x+d*rx+8,y-ry*.55,x+d*rx+2,y-ry*.2);c.stroke()})}
+      else if(pt==='spots'){c.fillStyle=C.fur2;const m=(rx+ry)/2;SPOTS.forEach(([a,b],i)=>spot(x+a*rx,y+b*ry,m*(.09+(i%3)*.02)))}
+      else if(pt==='rosettes'){const m=(rx+ry)/2;SPOTS.forEach(([a,b],i)=>rosette(x+a*rx,y+b*ry,m*(.1+(i%2)*.025)))}
+      if(C.glint){c.fillStyle='rgba(255,255,255,.35)';c.beginPath();c.ellipse(x-rx*.35,y-ry*.55,rx*.45,ry*.25,-.3,0,TAU);c.fill()}
+    });
   }
-  const ec=CAT_EYE[b]||CAT_EYE[0];
-  const eye=x=>`<ellipse cx="${x}" cy="14.9" rx="2.5" ry="2.8" fill="${ec}" stroke="#2a1a14" stroke-width=".55"/><ellipse cx="${x}" cy="15.2" rx="1.55" ry="2.1" fill="#1d1a2b"/><circle cx="${x+.8}" cy="13.9" r=".95" fill="#fff"/><circle cx="${x-.7}" cy="16.2" r=".45" fill="#fff"/>`;
-  const eyes=`<g class="kb">${eye(11.5)}${eye(20.5)}</g>`;
-  const mouth=`<path d="M14.6 18.9Q16 22.4 17.4 18.9Q16 19.7 14.6 18.9z" fill="#a8364f"/><ellipse cx="16" cy="20.5" rx=".8" ry=".55" fill="#ff8fa8"/><path d="M16 18.3q-.9 1-1.9.3M16 18.3q.9 1 1.9.3" stroke="${mouC}" stroke-width=".7" fill="none" stroke-linecap="round"/>`;
-  const sit=`<path d="M22.6 28.4c5.6.6 7.6-3.6 5.4-8" stroke="${ol}" stroke-width="3.9" stroke-linecap="round" fill="none"/><path d="M22.6 28.4c5.6.6 7.6-3.6 5.4-8" stroke="${tailC}" stroke-width="2.4" stroke-linecap="round" fill="none"/>${tailTip?`<path d="M28 20.6l.4 1.2" stroke="${tailTip}" stroke-width="2.4" stroke-linecap="round"/>`:''}<path d="M7.6 31.4c-.4-5 2.6-8.6 8.4-8.6s8.8 3.6 8.4 8.6z" fill="${body}" ${sw}/>${pat==='tux'?`<path d="M12.6 31.4q-.4-5 3.4-6.4 3.8 1.4 3.4 6.4z" fill="${two}"/>`:''}<ellipse cx="19.2" cy="30.4" rx="2.4" ry="1.5" fill="${paw}" ${sw}/>`;
-  const wave=`<g class="kw"><path d="M10 27.4 5.4 22.2" stroke="${ol}" stroke-width="4" stroke-linecap="round"/><path d="M10 27.4 5.4 22.2" stroke="${body}" stroke-width="2.5" stroke-linecap="round"/><circle cx="4.9" cy="21.6" r="2.1" fill="${paw}" ${sw}/><path d="M4 20.6v.6M5.4 20.2v.6" stroke="#ff8fa8" stroke-width=".7" stroke-linecap="round"/></g>`;
-  return `<svg class="cat aw" viewBox="0 0 32 32" aria-hidden="true" style="--kd:${d1}s">${sit}<g class="kh">${headG}${eyes}${mouth}</g>${wave}</svg>`;
+  function tailPat(){ // call right after the tail path was stroked with fur
+    const pt=C.pat;if(pt==='none'||pt==='tux'||pt==='socks')return;c.save();c.lineWidth=8.6;
+    if(pt==='stripes'){c.strokeStyle=C.fur2;c.setLineDash([5,7]);c.lineCap='butt';c.stroke()}
+    else if(pt==='points'||pt==='van'){c.strokeStyle=C.fur2;c.stroke()}
+    else if(pt==='spots'||pt==='rosettes'){c.strokeStyle=C.fur2;c.setLineDash([4,8]);c.lineCap='butt';c.stroke()}
+    else{c.strokeStyle=C.fur2;c.setLineDash([10,9]);c.lineCap='butt';c.stroke();c.strokeStyle=C.fur3;c.lineDashOffset=9;c.setLineDash([6,13]);c.stroke()}
+    c.restore()}
+  function crown(x,y,s,rot){c.save();c.translate(x,y);c.rotate(rot);c.scale(s,s);c.lineJoin='round';
+    c.beginPath();c.moveTo(-16,6);c.lineTo(-20,-12);c.lineTo(-8,-2);c.lineTo(0,-18);c.lineTo(8,-2);c.lineTo(20,-12);c.lineTo(16,6);c.closePath();
+    const g=c.createLinearGradient(0,-18,0,6);g.addColorStop(0,'#fff6b0');g.addColorStop(.55,'#ffd23a');g.addColorStop(1,'#f2a20f');c.fillStyle=g;c.fill();c.lineWidth=2.6*W;c.strokeStyle=OUT;c.stroke();
+    c.beginPath();c.rect(-16,1,32,5.5);c.fillStyle='#ffb21a';c.fill();c.stroke();
+    for(const [px,py,col] of [[-20,-12,'#7fd8ff'],[0,-18,'#ff6f9f'],[20,-12,'#7fd8ff']]){c.beginPath();c.arc(px,py,3,0,TAU);c.fillStyle=col;c.fill();c.lineWidth=1.8*W;c.stroke()}
+    c.beginPath();c.arc(0,3.8,2.4,0,TAU);c.fillStyle='#ff6f9f';c.fill();
+    c.fillStyle='rgba(255,255,255,.7)';c.beginPath();c.ellipse(-7,-4,1.6,4,.5,0,TAU);c.fill();
+    c.restore()}
+  function head(hx,hy,hw,hh,o){
+    const fur=C.fur,pt=C.pat,eh=C.bigEar?1.46:1.3,ew=C.bigEar?.96:.88;
+    for(const s of[-1,1]){
+      const tx=hx+s*hw*(C.bigEar?.74:.68),ty=hy-hh*eh;
+      c.beginPath();c.moveTo(s*hw*ew+hx,hy-hh*.2);c.lineTo(tx,ty);c.lineTo(hx+s*hw*.16,hy-hh*.84);c.closePath();
+      c.fillStyle=(s<0?C.earL:C.earR)||(pt==='points'||pt==='van'?C.fur2:fur);c.fill();c.stroke();
+      c.beginPath();c.moveTo(hx+s*hw*(ew-.14),hy-hh*.4);c.lineTo(tx-s*hw*.03,ty+hh*.25);c.lineTo(hx+s*hw*.34,hy-hh*.8);c.closePath();c.fillStyle=C.ear;c.fill();
+      if(C.tufts){c.beginPath();c.moveTo(tx-s*4,ty+5);c.quadraticCurveTo(tx+s*1,ty-6,tx+s*5,ty-13);c.quadraticCurveTo(tx+s*4,ty-2,tx+s*4,ty+5);c.closePath();c.fillStyle=C.fur2;c.fill();c.save();c.lineWidth=2.2*W;c.stroke();c.restore()}
+    }
+    ell(hx,hy,hw,hh,fur);
+    clipEll(hx,hy,hw,hh,()=>{
+      if(pt==='patches'){if(C.pk==='tortie'){blob(hx+hw*.5,hy-hh*.62,hw*.62,C.fur2);blob(hx-hw*.85,hy+hh*.25,hw*.4,C.fur3);blob(hx-hw*.25,hy-hh*.95,hw*.28,C.fur3)}
+        else{blob(hx-hw*.62,hy-hh*.6,hw*.62,C.fur3);blob(hx+hw*.7,hy-hh*.55,hw*.55,C.fur2)}}
+      else if(pt==='tux'){c.fillStyle=C.belly;c.beginPath();c.moveTo(hx,hy-hh*.62);c.quadraticCurveTo(hx+hw*.12,hy-hh*.1,hx+hw*.42,hy+hh*.36);c.lineTo(hx-hw*.42,hy+hh*.36);c.quadraticCurveTo(hx-hw*.12,hy-hh*.1,hx,hy-hh*.62);c.fill()}
+      else if(pt==='van'){c.fillStyle=C.fur2;c.beginPath();c.moveTo(hx-hw*1.1,hy-hh*.05);c.quadraticCurveTo(hx-hw*.55,hy-hh*.3,hx-hw*.14,hy-hh*.42);c.quadraticCurveTo(hx,hy-hh*.2,hx+hw*.14,hy-hh*.42);c.quadraticCurveTo(hx+hw*.55,hy-hh*.3,hx+hw*1.1,hy-hh*.05);c.lineTo(hx+hw*1.1,hy-hh*1.1);c.lineTo(hx-hw*1.1,hy-hh*1.1);c.closePath();c.fill()}
+      else if(pt==='stripes'){c.strokeStyle=C.fur2;c.lineWidth=4*Math.min(W,1.3);c.lineCap='round';for(const s of[-1,1]){[.02,.2].forEach(d=>{c.beginPath();c.moveTo(hx+s*hw*1.02,hy+hh*d);c.lineTo(hx+s*hw*.8,hy+hh*(d+.04));c.stroke()})}}
+      else if(pt==='points'){const m1=mix(fur,C.fur2,.6),m2=mix(fur,C.fur2,.5);c.save();c.shadowColor=m1;c.shadowBlur=hw*.12*(c.getTransform().a||1);c.fillStyle=m1;c.beginPath();c.ellipse(hx,hy+hh*.34,hw*.5,hh*.4,0,0,TAU);c.fill();c.shadowBlur=0;c.fillStyle=m2;c.beginPath();c.ellipse(hx,hy+hh*.46,hw*.3,hh*.22,0,0,TAU);c.fill();c.restore()}
+      else if(pt==='spots'){c.fillStyle=C.fur2;[[-.32,-.62,.07],[.32,-.62,.07],[0,-.8,.06],[-.62,-.32,.06],[.62,-.32,.06],[-.86,.05,.07],[.86,.05,.07]].forEach(([a,b,r])=>spot(hx+a*hw,hy+b*hh,hw*r))}
+      else if(pt==='rosettes'){[[-.4,-.58,.1],[.4,-.58,.1],[-.85,0,.09],[.85,0,.09]].forEach(([a,b,r])=>rosette(hx+a*hw,hy+b*hh,hw*r));c.fillStyle=C.fur2;spot(hx,hy-hh*.78,hw*.05)}
+      if(C.glint){c.fillStyle='rgba(255,255,255,.45)';c.beginPath();c.ellipse(hx-hw*.45,hy-hh*.55,hw*.28,hh*.14,-.5,0,TAU);c.fill()}
+      if(C.wrinkle){c.save();c.strokeStyle=C.fur2;c.lineWidth=2.2*Math.min(W,1.3);c.lineCap='round';[[-.62,.13],[-.48,.1],[-.34,.07]].forEach(([d,w])=>{c.beginPath();c.moveTo(hx-hw*w*2.2,hy+hh*d+3);c.quadraticCurveTo(hx,hy+hh*d-3,hx+hw*w*2.2,hy+hh*d+3);c.stroke()});c.restore()}
+    });
+    if(pt!=='points'){c.fillStyle=C.muz||C.belly;c.beginPath();c.ellipse(hx,hy+hh*.42,hw*.42,hh*.33,0,0,TAU);c.fill()}
+    if(pt==='stripes'){c.save();c.strokeStyle=C.fur2;c.lineWidth=4*Math.min(W,1.3);c.lineCap='round';c.lineJoin='round';
+      if(C.mark==='m'){c.beginPath();c.moveTo(hx-12,hy-hh*.6);c.lineTo(hx-7,hy-hh*.88);c.lineTo(hx,hy-hh*.66);c.lineTo(hx+7,hy-hh*.88);c.lineTo(hx+12,hy-hh*.6);c.stroke()}
+      else[-10,0,10].forEach(d=>{c.beginPath();c.moveTo(hx+d,hy-hh*.93+(d?4:0));c.lineTo(hx+d*.8,hy-hh*.68+(d?3:0));c.stroke()});c.restore()}
+    if(C.heart)heart(hx,hy-hh*.62,.95,'#ff8f9e');
+    const ey=hy+hh*.02,er=hw*.15,ery=hw*.185,f=o.face;
+    c.save();c.lineWidth=3.2*W;c.lineCap='round';c.strokeStyle=C.lid||OUT;
+    for(const s of[-1,1]){const ex=hx+s*hw*.42,iris=s<0?(C.irisL||C.iris):(C.irisR||C.iris);
+      if(f==='blink'||f==='sleep'){c.beginPath();c.moveTo(ex-er,ey);c.quadraticCurveTo(ex,ey+er*1.25,ex+er,ey);c.stroke()}
+      else if(f==='happy'){c.beginPath();c.moveTo(ex-er,ey+3);c.quadraticCurveTo(ex,ey-er*1.5,ex+er,ey+3);c.stroke()}
+      else{const k=f==='surprise'?1.12:f==='worry'?.94:1;
+        if(iris){c.fillStyle=iris;c.beginPath();c.ellipse(ex,ey,er*k*1.05,ery*k*1.03,0,0,TAU);c.fill();c.save();c.lineWidth=2*W;c.strokeStyle=EYE;c.stroke();c.restore();
+          c.fillStyle=EYE;c.beginPath();c.ellipse(ex,ey+ery*.04,er*.52*k*(f==='surprise'?.8:1),ery*.74*k*(f==='surprise'?.8:1),0,0,TAU);c.fill()}
+        else{c.fillStyle=EYE;c.beginPath();c.ellipse(ex,ey,er*k,ery*k,0,0,TAU);c.fill()}
+        c.fillStyle='#fff';c.beginPath();c.arc(ex-er*.32,ey-ery*.38,er*.4,0,TAU);c.fill();c.beginPath();c.arc(ex+er*.35,ey+ery*.35,er*.18,0,TAU);c.fill();
+        if(f==='worry'){c.save();c.lineWidth=3.6*W;c.beginPath();c.moveTo(ex-s*er*1.1,ey-ery-11);c.quadraticCurveTo(ex,ey-ery-8,ex+s*er*1.2,ey-ery-3);c.stroke();c.restore()}
+        if(f==='surprise'){c.save();c.lineWidth=2.4*W;c.beginPath();c.arc(ex,ey-ery-6,er*.9,Math.PI*1.2,Math.PI*1.8);c.stroke();c.restore()}}
+    }
+    c.restore();
+    c.fillStyle=f==='happy'?'rgba(255,100,150,.6)':BLUSH;for(const s of[-1,1]){c.beginPath();c.ellipse(hx+s*hw*.64,hy+hh*.34,8*(W>1?1.15:1),5*(W>1?1.15:1),0,0,TAU);c.fill()}
+    const ny=hy+hh*.25,mx=hx,my=ny+5;
+    c.save();c.strokeStyle=C.ln||OUT;
+    c.beginPath();c.moveTo(mx-4.2,ny-2.2);c.lineTo(mx+4.2,ny-2.2);c.lineTo(mx,ny+2.6);c.closePath();c.fillStyle=NOSE;c.fill();c.lineWidth=2*W;c.stroke();
+    c.lineWidth=2.4*W;c.lineCap='round';c.beginPath();
+    if(f==='worry'){c.moveTo(mx-6,my+4);c.quadraticCurveTo(mx-3,my+1,mx,my+3);c.quadraticCurveTo(mx+3,my+5,mx+6,my+2);c.stroke()}
+    else if(f==='surprise'){c.ellipse(mx,my+4,3.6,4.4,0,0,TAU);c.fillStyle='#c4416f';c.fill();c.stroke()}
+    else if(f==='happy'){c.moveTo(mx-7,my);c.quadraticCurveTo(mx,my+13,mx+7,my);c.closePath();c.fillStyle='#c4416f';c.fill();c.stroke();c.fillStyle='#ff9fb8';c.beginPath();c.ellipse(mx,my+6.2,3.4,2.2,0,0,TAU);c.fill()}
+    else{c.moveTo(mx-8,my);c.quadraticCurveTo(mx-4,my+5,mx,my);c.quadraticCurveTo(mx+4,my+5,mx+8,my);c.stroke()}
+    if(W<=1&&!C.wrinkle){c.strokeStyle=C.wh||OUT;c.lineWidth=1.8;c.globalAlpha=C.wh?.85:.7;for(const s of[-1,1]){c.beginPath();c.moveTo(hx+s*hw*.6,hy+hh*.26);c.lineTo(hx+s*(hw*.6+18),hy+hh*.14);c.moveTo(hx+s*hw*.6,hy+hh*.38);c.lineTo(hx+s*(hw*.6+18),hy+hh*.44);c.stroke()}}
+    c.restore();
+    if(C.crown)crown(hx+hw*.08,hy-hh*.98,o.pose==='curl'?.95:.9,.12);
+  }
+  // fluffy bib (long-haired breeds): stroke every puff wide in the outline colour, then fill them all
+  function ruff(x,y,w){const P=[[-w*.62,-2,9],[-w*.32,4,10],[0,6,10.5],[w*.32,4,10],[w*.62,-2,9]];
+    c.save();c.lineWidth=3.4*W*2;c.strokeStyle=OUT;c.beginPath();P.forEach(([a,b,r])=>{c.moveTo(x+a+r,y+b);c.arc(x+a,y+b,r,0,TAU)});c.stroke();c.fillStyle=C.belly;c.fill();c.restore()}
+  function tail(){const lw=c.lineWidth;c.lineWidth=8.6+6.4*W;c.strokeStyle=OUT;c.stroke();c.lineWidth=8.6;c.strokeStyle=C.fur;c.stroke();tailPat();c.lineWidth=lw;c.strokeStyle=OUT}
+  function kitten(o){
+    c.lineWidth=3.4*W;c.strokeStyle=OUT;c.lineJoin='round';c.lineCap='round';
+    const paw=C.paw||C.belly;
+    if(o.pose==='head'){head(0,0,44,37,o);return}
+    if(o.pose==='sleep'){ // stretched out (Pocket Purr's sleeping pose)
+      const bw=54,bh=25,hw=41,hh=34;
+      c.save();c.translate(8,0);ell(0,-bh,bw,bh,C.fur);bodyPat(0,-bh,bw,bh,true);c.restore();
+      c.beginPath();c.moveTo(bw+4,-bh*.9);c.quadraticCurveTo(bw+18,-2,bw*.3,-3);c.quadraticCurveTo(-bw*.2,-4,-bw*.45,-8);tail();
+      c.save();c.translate(-bw*.42,-hh*.95);c.rotate(-.12);head(0,0,hw,hh,o);c.restore();
+      ell(-bw*.42-hw*.4,-6,10,6.5,paw);ell(-bw*.42+hw*.3,-5,10,6.5,paw);return;
+    }
+    if(o.pose==='curl'){ // compact loaf for a single block: big head in front, tail wrapped around
+      const bw=40,bh=27,hw=44,hh=37,bx=13;
+      c.save();c.translate(bx,0);ell(0,-bh,bw,bh,C.fur);bodyPat(0,-bh,bw,bh,true);c.restore();
+      c.beginPath();c.moveTo(bx+bw-3,-bh*.85);c.quadraticCurveTo(bx+bw+9,-2,bx+bw*.2,-2.5);c.quadraticCurveTo(-4,-3,-26,-6);tail();
+      c.save();c.translate(-8,-hh*1.2);c.rotate(-.08);head(0,0,hw,hh,o);c.restore();
+      ell(-32,-6,10,6.5,paw);ell(13,-5.5,10,6.5,paw);return;
+    }
+    // sitting
+    const bw=31,bh=27,by=-bh,hw=44,hh=37,hy=-2*bh-hh*.42;
+    c.beginPath();c.moveTo(-bw*.7,by+bh*.45);c.bezierCurveTo(-bw-30,by+bh*.2,-bw-24,by-bh*.9,-bw-10,by-bh*1.3);tail();
+    const bpaw=C.pat==='points'&&!C.ruff?C.paw:C.pat==='tux'||C.socks||C.pat==='socks'||C.ruff&&C.pat==='points'?C.belly:C.fur;
+    ell(-bw*.62,-6,12,8,bpaw);ell(bw*.62,-6,12,8,bpaw);
+    ell(0,by,bw,bh,C.fur);bodyPat(0,by,bw,bh,false);
+    c.fillStyle=C.belly;c.beginPath();if(C.pat==='tux'||C.pat==='socks'||C.socks)c.ellipse(0,by+bh*.12,bw*.66,bh*.8,0,0,TAU);else c.ellipse(0,by+bh*.2,bw*.58,bh*.66,0,0,TAU);c.fill();
+    if(C.pat==='stripes'){c.save();c.strokeStyle=C.fur2;c.lineWidth=3.2;for(const s of[-1,1]){c.beginPath();c.moveTo(s*bw*.97,by-7);c.lineTo(s*bw*.76,by-5);c.moveTo(s*bw*.97,by+5);c.lineTo(s*bw*.8,by+6);c.stroke()}c.restore()}
+    for(const s of[-1,1]){ell(s*bw*.36,-5,10,7.5,paw);if(W<=1){c.save();c.lineWidth=1.8;c.beginPath();c.moveTo(s*bw*.36-3,-1);c.lineTo(s*bw*.36-3,-5);c.moveTo(s*bw*.36+3,-1);c.lineTo(s*bw*.36+3,-5);c.stroke();c.restore()}}
+    if(C.ruff)ruff(0,by-bh*.62,bw);
+    head(0,hy,hw,hh,o);
+  }
+  // pose boxes in kitten units [x0,y0,w,h]: the drawing is scaled to fit and centred in the canvas
+  const BOX={sit:[-64,-130,116,136],curl:[-56,-99,118,104],sleep:[-70,-90,156,96],head:[-52,-74,104,116]};
+  const SPARK={sit:[[36,-108,1.1],[-52,-70,.8],[44,-40,.7]],curl:[[52,-74,1],[-50,-88,.7]],sleep:[[70,-60,1],[-62,-84,.7]],head:[[44,-60,.9],[-46,-50,.7]]};
+  const cache=new Map();
+  function art(b,pose,face,px,lod){
+    const key=b+'|'+pose+'|'+face+'|'+px+'|'+(lod|0);let u=cache.get(key);if(u)return u;
+    const bx=BOX[pose],ar=bx[2]/bx[3],wide=ar>1.25,w=wide?Math.round(px*ar):px,h=px;
+    const cv=document.createElement('canvas');cv.width=w;cv.height=h;c=cv.getContext('2d');
+    C=Object.assign({},BASE,COATS[b]||COATS[0]);W=lod?1.75:1;
+    const pad=lod?.04:.03,s=Math.min(w*(1-2*pad)/bx[2],h*(1-2*pad)/bx[3]);
+    c.translate(w/2-(bx[0]+bx[2]/2)*s,h/2-(bx[1]+bx[3]/2)*s);c.scale(s,s);
+    if(pose==='sit'){c.fillStyle='rgba(91,58,85,.16)';c.beginPath();c.ellipse(-4,1,40,6,0,0,TAU);c.fill()}
+    kitten({pose,face});
+    if(C.crown&&!lod)for(const [x,y,k] of SPARK[pose]){sparkle(x,y,k*1.15,'#fff3a6');sparkle(x,y,k*.6,'#ffffff')}
+    u=cv.toDataURL('image/png');cache.set(key,u);c=null;return u;
+  }
+  return {art,mix};
+})();
+let catN=0;
+const ZZ='<path d="M26.2 1.2h4l-4 4.2h4" stroke="#3b2418" stroke-width="2.4" opacity=".55"/><path d="M26.2 1.2h4l-4 4.2h4" stroke="#fff" stroke-width="1.2"/>';
+// a kitten napping on a block (lod 1 = tiny cells), breathing, with a drifting z
+function catSleep(b,lod){
+  const n=catN++,d1=-((n*1.37)%3.6).toFixed(2),d3=-((n*1.9)%6).toFixed(2);
+  return `<span class="cat sl" style="animation-delay:${d1}s;animation-duration:${(3.3+(b%4)*.22).toFixed(2)}s"><img alt="" src="${KIT.art(b,'curl','sleep',lod?96:160,lod)}"><svg class="kz" viewBox="0 0 32 32" aria-hidden="true" style="animation-delay:${d3}s" fill="none" stroke-linecap="round" stroke-linejoin="round">${ZZ}</svg></span>`;
+}
+// an awake kitten sitting up; with no face given it blinks now and then
+function catAwake(b,face,px){
+  const n=catN++,d1=-((n*1.37)%4.6).toFixed(2);px=px||192;
+  return `<span class="cat aw" style="--kd:${d1}s"><img alt="" src="${KIT.art(b,'sit',face||null,px)}">${face?'':`<img alt="" class="bl" src="${KIT.art(b,'sit','blink',px)}">`}</span>`;
+}
+const catHead=(b,px)=>`<span class="cat hd"><img alt="" src="${KIT.art(b,'head',null,px||128)}"></span>`;
+const catNap=b=>`<span class="cat sl"><img alt="" src="${KIT.art(b,'curl','sleep',192)}"></span>`;
+function catSVG(b,awake){return awake?catAwake(b):catSleep(b,0)} // older call sites
+// warm the cache in idle time (sleeping kittens for every breed, album portraits for the ones you own), so a
+// first drag or the first album opening never waits for drawing
+function warmCats(){
+  const q=[];BREEDS.forEach((_,b)=>{q.push([b,'curl','sleep',160,0],[b,'curl','sleep',96,1])});
+  BREEDS.forEach((_,b)=>{if(prog.cats[b])q.push([b,'sit',null,192],[b,'sit','blink',192])});
+  const idle=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>8}),50));
+  const step=d=>{let n=0;while(q.length&&(n++<2||d.timeRemaining()>4))KIT.art(...q.shift());if(q.length)idle(step)};
+  idle(step);
 }
 function rndBreed(){const tot=BREEDS.reduce((a,x)=>a+x[4],0);let v=Math.random()*tot;for(let i=0;i<BREEDS.length;i++){v-=BREEDS[i][4];if(v<0)return i}return 0}
 function addKitten(ps){
@@ -755,12 +907,12 @@ function fits(s,r,c){return s.every(([y,x])=>{const R=r+y,C=c+x;return R>=0&&C>=
 function canPlaceAnywhere(s){for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(fits(s,r,c))return true;return false}
 function drawBoard(){
   grid.forEach((k,i)=>{const d=cells[i],kt=k&&kits[i]!=null;d.className=k?(kt?'c b kt':'c b'):'c';d.style.setProperty('--k',k||'');
-    const want=kt?String(kits[i]):'';if(d.dataset.kt!==want){d.dataset.kt=want;d.innerHTML=kt?catSVG(kits[i]):''}});
+    const want=kt?String(kits[i]):'';if(d.dataset.kt!==want){d.dataset.kt=want;d.innerHTML=kt?catSleep(kits[i],N>8?1:0):''}});
 }
 // html for the little blocks of a piece (tray and drag ghost), with its kitten if it has one
-function pieceHTML(p){
+function pieceHTML(p,lod=1){
   const [h,w]=size(p.s),pos=new Map(p.s.map((q,n)=>[q[0]*w+q[1],n]));let html='';
-  for(let j=0;j<h*w;j++){const n=pos.get(j);html+=n===undefined?'<i></i>':`<i class="b${p.c===n?' kt':''}" style="--k:${p.k}">${p.c===n?catSVG(p.b):''}</i>`}
+  for(let j=0;j<h*w;j++){const n=pos.get(j);html+=n===undefined?'<i></i>':`<i class="b${p.c===n?' kt':''}" style="--k:${p.k}">${p.c===n?catSleep(p.b,lod):''}</i>`}
   return html;
 }
 function drawTray(anim){
@@ -926,7 +1078,7 @@ function wakeKittens(freed){
       },220);
     };
     if(reduced.matches){setTimeout(swat,250+k*150);return}
-    const c0=cells[j],el=document.createElement('div');el.className='kit-fly';el.innerHTML=catSVG(b,true);
+    const c0=cells[j],el=document.createElement('div');el.className='kit-fly';el.innerHTML=catAwake(b,'happy');
     el.style.cssText=`left:${c0.offsetLeft}px;top:${c0.offsetTop}px;width:${c0.offsetWidth}px;height:${c0.offsetHeight}px`;
     boardEl.appendChild(el);
     const delay=k*160,leap=tc?650:0;
@@ -963,8 +1115,8 @@ function renderProg(){
   $('pday').textContent=(prog.dayStreak>1?prog.dayStreak+' days in a row · ':'')+'Each goal brings a new kitten, and all three bring one more.';
   $('pgoals').innerHTML=prog.day.goals.map(g=>{const d=GOALS.find(x=>x.id===g.id);const pc=Math.round(100*Math.min(g.v,d.n)/d.n);
     return `<div class="goal${g.done?' done':''}"><span>${d.t}</span><b>${g.done?'Done':(d.n>1?fmt(Math.min(g.v,d.n))+' / '+fmt(d.n):'1 kitten')}</b><div class="bar"><i style="width:${pc}%"></i></div></div>`}).join('');
-  $('palbum').innerHTML=ALBUM.map(i=>[BREEDS[i][0],i]).map(([name,i])=>prog.cats[i]?`<button class="al${prog.fav===i?' fav':''}${i===GOLD?' gold':''}" data-b="${i}" aria-label="${name}">${catSVG(i,true)}<span>${name}</span><b>×${prog.cats[i]}</b></button>`:
-    i===GOLD?`<div class="al no gold"><span class="lock">★</span><span>Collect all ${REG}</span></div>`:`<div class="al no">${catSVG(i)}<span>?</span></div>`).join('');
+  $('palbum').innerHTML=ALBUM.map(i=>[BREEDS[i][0],i]).map(([name,i])=>prog.cats[i]?`<button class="al${prog.fav===i?' fav':''}${i===GOLD?' gold':''}" data-b="${i}" aria-label="${name}">${catAwake(i)}<span>${name}</span><b>×${prog.cats[i]}</b></button>`:
+    i===GOLD?`<div class="al no gold"><span class="lock">★</span><span>Collect all ${REG}</span></div>`:`<div class="al no">${catNap(i)}<span>?</span></div>`).join('');
   $('palbn').textContent=prog.cats.filter((v,i)=>v&&isReg(i)).length+' of '+REG+' breeds · tap a kitten to make it your café cat';
   const st=prog.stats,bests=[8,10,12].map(n=>fmt(+store.get('bb-best-'+n)||0));
   $('pstats').innerHTML=[['Games',st.games],['Pieces placed',st.pieces],['Lines cleared',st.lines],['Board clears',st.perfects],['Puzzles solved',st.puzzles],['Best streak','×'+st.bestStreak],['Best move',fmt(st.bestMove)],['Kittens',fmt(catTotal())],['Best Classic',bests[0]],['Best Big',bests[1]],['Best Giant',bests[2]],['Day streak',prog.dayStreak]]
@@ -979,16 +1131,15 @@ $('prog').addEventListener('click',e=>{
   const a=e.target.closest('.al[data-b]');if(!a)return;
   prog.fav=+a.dataset.b;saveProg();renderProg();setFavIcons();sfx.meow();
 });
-function setFavIcons(){$('flwi').innerHTML=catSVG(prog.fav,true);mascotSleep=null;mascot()}
-$('flwv').textContent=catTotal();$('flwi').innerHTML=catSVG(prog.fav,true);
+function setFavIcons(){$('flwi').innerHTML=catHead(prog.fav,96);mascotSleep=null;mascotKey=null;mascot()}
+$('flwv').textContent=catTotal();$('flwi').innerHTML=catHead(prog.fav,96);
 // background sleeping cat: draw it with the same kitten as on the board (one breed per scene)
 {const PET={night:0,dawn:1,spring:6,winter:3,aurora:5,castle:GOLD};
  document.querySelectorAll('#scene .pet').forEach(pet=>{const sc=(pet.closest('.x').className.match(/sc-(\w+)/)||[])[1];
    pet.querySelectorAll('.br,.zz,[stroke-dasharray]').forEach(e=>e.remove());
-   pet.insertAdjacentHTML('beforeend',catSVG(PET[sc]??0,false));
-   const c=pet.lastElementChild;c.setAttribute('x','26');c.setAttribute('y','-12');c.style.overflow='visible';c.setAttribute('width','68');c.setAttribute('height','68');
+   pet.insertAdjacentHTML('beforeend',`<image class="br" href="${KIT.art(PET[sc]??0,'sleep','sleep',220)}" x="11" y="-5" width="98" height="60.3"/><g class="zz" font-family="inherit" font-weight="800" stroke="#0006" stroke-width=".8" paint-order="stroke"><text x="88" y="2" font-size="11">z</text><text x="96" y="-7" font-size="8" style="animation-delay:-1.4s">z</text></g>`);
  });}
-{const sw=(el,h,cls)=>{if(!el)return;const t=document.createElement('div');t.innerHTML=h;const v=t.firstChild;v.setAttribute('class',cls);v.removeAttribute('style');el.replaceWith(v)};sw(document.querySelector('.brand>svg'),catSVG(0,true),'cat aw');sw(document.querySelector('#over .card>svg'),catSVG(1),'cat')} // logo + game-over cat share the kitten design
+{const sw=(el,h)=>{if(!el)return;const t=document.createElement('div');t.innerHTML=h;el.replaceWith(t.firstChild)};sw(document.querySelector('.brand>svg'),catHead(0,128));sw(document.querySelector('#over .card>svg'),catNap(1))} // logo + game-over cat share the kitten design
 let pzm=0; // moves left in a puzzle start
 function start(fresh){
   if(drag){clearPreview();ghost.innerHTML='';drag=null}
@@ -1246,12 +1397,14 @@ function nextScene(){
   pe.innerHTML=h;setTimeout(()=>{pe.innerHTML=''},4500);
 }
 // mascot cat next to the score: reacts to what happens on the board
-let mascotSleep=null;
+let mascotSleep=null,mascotKey=null;
 function mascot(ev){
   const m=$('mascot');if(!m)return;
-  const sleep=ev==='over'||(ev===undefined&&mascotSleep===true);
-  if(mascotSleep!==sleep){mascotSleep=sleep;m.innerHTML=catSVG(prog.fav,!sleep)}
+  const sleep=ev==='over'||(ev===undefined&&mascotSleep===true);mascotSleep=sleep;
   const fill=grid?grid.filter(Boolean).length/(N*N):0;
+  // face: asleep after game over, beaming on a clear, worried when the board is crowded, otherwise blinking
+  const face=sleep?'sleep':ev==='happy'?'happy':fill>.6?'worry':'';
+  if(mascotKey!==prog.fav+face){mascotKey=prog.fav+face;m.innerHTML=sleep?catNap(prog.fav):catAwake(prog.fav,face||null)}
   const base=sleep?'m-sleep':fill>.6?'m-worry':'m-idle';
   if(ev==='tap'||ev==='happy'){m.className='';void m.offsetWidth;m.className='m-'+ev;clearTimeout(mascot.t);mascot.t=setTimeout(()=>mascot(),ev==='happy'?950:400);return}
   m.className=base;
@@ -1292,7 +1445,7 @@ trayEl.addEventListener('pointerdown',e=>{
   e.preventDefault();
   drag={i,pos:null,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,hw:size(p.s),key:null};
   const {cs}=cellSize(),[h,w]=size(p.s),on=new Set(p.s.map(q=>q[0]*w+q[1]));
-  const html=pieceHTML(p);
+  const html=pieceHTML(p,N>8?1:0);
   ghost.style.gridTemplateColumns=`repeat(${w},${cs}px)`;ghost.style.gridAutoRows=cs+'px';
   ghost.innerHTML=html;
   slot.style.visibility='hidden';
@@ -1321,6 +1474,7 @@ setScene(+store.get('bb-scene')||0);
 loadGames();
 applyLang();
 setMode(isMode(location.hash.slice(1))?location.hash.slice(1):(store.get('bb-mode')||'classic'));
+warmCats();
 }
 </script>
 <script>
